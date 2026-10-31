@@ -11,6 +11,7 @@ import { contestGroups, groupRuns, type BallotSection, type ChoiceStatus, type S
 export default function BallotSheet({
   sections,
   electionId,
+  electionTitle,
   choices = {},
   readOnly = false,
   density = 'basic',
@@ -24,6 +25,7 @@ export default function BallotSheet({
 }: {
   sections: BallotSection[]
   electionId: string
+  electionTitle?: string
   choices?: Record<string, ChoiceValue>
   readOnly?: boolean
   density?: Density
@@ -68,6 +70,7 @@ export default function BallotSheet({
             <Contest
               run={run}
               electionId={electionId}
+              electionTitle={electionTitle}
               choices={choices}
               readOnly={readOnly}
               density={density}

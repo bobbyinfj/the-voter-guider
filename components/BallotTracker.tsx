@@ -586,6 +586,7 @@ export default function BallotTracker({
             <BallotSheet
               sections={[{ ...step.section, items: step.run, continued: false, noBar: false }]}
               electionId={election.id}
+              electionTitle={election.title}
               choices={choices}
               readOnly={readOnly}
               density="expanded"
@@ -620,6 +621,7 @@ export default function BallotTracker({
           <BallotSheet
             sections={visibleSections}
             electionId={election.id}
+            electionTitle={election.title}
             choices={choices}
             readOnly={readOnly}
             density={density}

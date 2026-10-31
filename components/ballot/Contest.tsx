@@ -20,6 +20,7 @@ import {
   UNSURE,
   WRITE_IN,
   choiceLabel,
+  contestLabel,
   candidateDomId,
   contestDomId,
   openingSentence,
@@ -43,6 +44,7 @@ import OfficeExplainer, { OfficeExplainerButton } from './OfficeExplainer'
 import { glossaryForItem } from '@/lib/glossary'
 import { taxRatesFor } from '@/lib/taxRates'
 import TaxRates from './TaxRates'
+import { askAboutContestUrl } from '@/lib/askContest'
 import { CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -53,6 +55,8 @@ interface ContestProps {
   // One contest, or several questions printed under one heading (judicial retention)
   run: BallotItem[]
   electionId: string
+  // For the "Ask Claude about this contest" prompt
+  electionTitle?: string
   choices: Record<string, ChoiceValue>
   readOnly: boolean
   density: Density
@@ -642,6 +646,7 @@ function StatusPill({ status, onStatus }: { status: ChoiceStatus; onStatus: (sta
 function Enhancements({
   item,
   electionId,
+  electionTitle,
   choice,
   readOnly,
   open,
@@ -653,6 +658,7 @@ function Enhancements({
 }: {
   item: BallotItem
   electionId: string
+  electionTitle?: string
   choice?: ChoiceValue
   readOnly: boolean
   open: boolean
@@ -771,6 +777,23 @@ function Enhancements({
           </div>
         </div>
       )}
+      <p className="text-xs">
+        <a
+          href={askAboutContestUrl({
+            election: electionTitle,
+            contest: contestLabel(item),
+            text: measure ? (layoutOf(item)?.question ?? item.description) : null,
+            choices: measure ? ['Yes', 'No'] : people.map((c) => (c.party ? `${c.name} (${c.party})` : c.name)),
+            measure,
+          })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-700 underline"
+        >
+          Questions? Ask Claude about this contest ↗
+        </a>{' '}
+        <span className="text-gray-600">Claude&apos;s answer, not ours: we haven&apos;t checked it.</span>
+      </p>
     </Extra>
   )
 }
@@ -798,6 +821,7 @@ function clearPick(itemId: string, choice: ChoiceValue | undefined, onChange: Co
 export default function Contest({
   run,
   electionId,
+  electionTitle,
   choices,
   readOnly,
   density,
@@ -900,6 +924,7 @@ export default function Contest({
           <Enhancements
             item={item}
             electionId={electionId}
+            electionTitle={electionTitle}
             choice={choice}
             readOnly={readOnly}
             open={open}
