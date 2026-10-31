@@ -7,7 +7,7 @@ import { cityPagesOf, matchesSelection } from "@/lib/districts";
 import { defaultKeyFor, getViewer } from "@/lib/owner";
 import { planFor, TIERS } from "@/lib/plan";
 import { BallotHeader, outlineButton } from "@/components/ballot/Paper";
-import { contestDomId, isSettled, navLabel, orderForBallot, pickLabel, toStatus, type ChoiceValue } from "@/components/ballot/ballot";
+import { contestDomId, isMeasure, isSettled, navLabel, orderForBallot, pickLabel, toStatus, type BallotItem, type ChoiceValue } from "@/components/ballot/ballot";
 import PlanList, { type PlanListTier } from "@/components/plan/PlanList";
 import { MEASURE_TOPICS } from "@/lib/measureTopics";
 
@@ -80,7 +80,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
       const choice = choices[r.item.id];
       return {
         id: r.item.id,
-        label: MEASURE_TOPICS[r.item.id] ? `${navLabel(r.item)}: ${MEASURE_TOPICS[r.item.id]}` : navLabel(r.item),
+        label: planLabel(r.item),
         href: `${ballotHref}#${contestDomId(r.item)}`,
         reasons: r.reasons,
         stakes: r.stakes && { grade: r.stakes.grade, money: r.stakes.money?.plain ?? null },
@@ -139,4 +139,11 @@ export default async function PlanPage({ params, searchParams }: Props) {
       </section>
     </div>
   );
+}
+
+// "Amendment 87 (CONSTITUTIONAL): Income tax"; a measure with no topic word gets its title
+function planLabel(item: BallotItem): string {
+  const label = navLabel(item);
+  const extra = MEASURE_TOPICS[item.id] ?? (isMeasure(item) && item.type !== "retention" && !label.includes(item.title) ? item.title : null);
+  return extra ? `${label}: ${extra}` : label;
 }
