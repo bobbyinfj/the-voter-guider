@@ -92,3 +92,59 @@ GUIDES = [
     dict(id='co-loevy', name='Bob Loevy (Colorado Politics)', kind='columnist', url=CL, about=ABOUT,
          picks=loevy, checks=[cl_sections]),
 ]
+
+
+# ── Advocacy guides, one from each side (comparisonProblems: party and advocacy guides only in pairs) ──
+# The Colorado Democratic Party published positions on 13 measures, but no Republican party
+# organization (state, Larimer or Weld) published a 2026 slate we could find, so neither party
+# appears. These two advocacy guides both cover the statewide measures.
+
+# ProgressNow Colorado's Progressive Voters Guide, Larimer County page: "Vote YES/NO on ..." for
+# every statewide measure and 1A. It also endorses candidates; those are left out until a guide
+# from the right that covers candidates is added, so candidate races don't get one side only.
+PVG = 'https://www.progressivevotersguide.com/colorado/2026/general/county/larimer'
+pvg_said = {
+    'amendment-81': 'Vote NO on Amendment 81', 'amendment-82': 'Vote NO on Amendment 82',
+    'amendment-83': 'Vote NO on Amendment 83', 'amendment-84': 'Vote NO on Amendment 84',
+    'amendment-85': 'Vote NO on Amendment 85', 'amendment-86': 'Vote NO on Amendment 86',
+    'amendment-87': 'Vote YES ON Amendment 87', 'proposition-nn': 'Vote YES on Proposition NN',
+    'proposition-132': 'Vote NO on Proposition 132', 'proposition-133': 'Vote NO on Proposition 133',
+    'proposition-134': 'Vote NO on Proposition 134', 'proposition-135': 'Vote NO on Proposition 135',
+    'proposition-136': 'Vote NO on Proposition 136', 'proposition-137': 'Vote YES on Proposition 137',
+    'larimer-1a': 'Vote YES on 1A',
+}
+pvg = [pick(f'{P}-m-{m}', 'YES' if re.search(r'\bYES\b', q) else 'NO', PVG, q) for m, q in pvg_said.items()]
+
+# Brighter Colorado's "2026 Conservative Voter Guide": eight statewide measures. The summary line
+# is the quote; check_brighter makes sure each measure's own section says the same.
+BRIGHTER = 'https://brightercolorado.org/voterguide/'
+BRIGHTER_YES = 'Yes on 81, 82, 85, 86, 132 and 136.'
+BRIGHTER_NO = 'No on 87 and NN.'
+brighter = [pick(f'{P}-m-{m}', 'YES', BRIGHTER, BRIGHTER_YES) for m in ('amendment-81', 'amendment-82', 'amendment-85', 'amendment-86', 'proposition-132', 'proposition-136')] + [
+    pick(f'{P}-m-{m}', 'NO', BRIGHTER, BRIGHTER_NO) for m in ('amendment-87', 'proposition-nn')
+]
+
+
+def check_pvg(texts):
+    for p in pvg:
+        assert ('YES' in p['quote'].upper().split()) == (p['pick'] == 'YES'), f"PVG {p['ballot']}: quote and pick disagree"
+
+
+def check_brighter(texts):
+    text = texts[BRIGHTER][1]
+    why = text[text.index("Why we're voting this way"):]
+    for p in brighter:
+        name = p['ballot'].removeprefix(f'{P}-m-').replace('-', ' ').title().replace('Nn', 'NN')
+        found = re.search(rf'{name} YES/FOR NO/AGAINST Vote (yes|no)\b', why)
+        assert found, f'Brighter Colorado has no verdict section for {name}'
+        assert found.group(1).upper() == p['pick'], f'Brighter Colorado on {name}: section says {found.group(1)}'
+
+
+GUIDES += [
+    dict(id='co-pvg', name='Progressive Voters Guide (ProgressNow Colorado)', kind='advocacy', lean='left', url=PVG,
+         about='ProgressNow Colorado\'s Progressive Voters Guide for Larimer County ("Guide Powered By ProgressNow Colorado"). We show its picks on measures; it also endorses candidates.',
+         picks=pvg, checks=[check_pvg]),
+    dict(id='co-brighter', name='Brighter Colorado', kind='advocacy', lean='right', url=BRIGHTER,
+         about='Brighter Colorado\'s "2026 Conservative Voter Guide", with recommendations on eight statewide measures ("Paid for by Brighter Colorado").',
+         picks=brighter, checks=[check_brighter]),
+]

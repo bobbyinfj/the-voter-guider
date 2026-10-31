@@ -194,6 +194,166 @@
           "quote": "LOEVY: For. The CoCo (Colorado Connector) rail passenger train will provide comfortable and frequent service"
         }
       ]
+    },
+    {
+      "id": "co-pvg",
+      "name": "Progressive Voters Guide (ProgressNow Colorado)",
+      "kind": "advocacy",
+      "lean": "left",
+      "url": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+      "retrieved": "2026-10-31",
+      "about": "ProgressNow Colorado's Progressive Voters Guide for Larimer County (\"Guide Powered By ProgressNow Colorado\"). We show its picks on measures; it also endorses candidates.",
+      "picks": [
+        {
+          "ballot": "co26-m-amendment-81",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 81"
+        },
+        {
+          "ballot": "co26-m-amendment-82",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 82"
+        },
+        {
+          "ballot": "co26-m-amendment-83",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 83"
+        },
+        {
+          "ballot": "co26-m-amendment-84",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 84"
+        },
+        {
+          "ballot": "co26-m-amendment-85",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 85"
+        },
+        {
+          "ballot": "co26-m-amendment-86",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Amendment 86"
+        },
+        {
+          "ballot": "co26-m-amendment-87",
+          "pick": "YES",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote YES ON Amendment 87"
+        },
+        {
+          "ballot": "co26-m-proposition-nn",
+          "pick": "YES",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote YES on Proposition NN"
+        },
+        {
+          "ballot": "co26-m-proposition-132",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Proposition 132"
+        },
+        {
+          "ballot": "co26-m-proposition-133",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Proposition 133"
+        },
+        {
+          "ballot": "co26-m-proposition-134",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Proposition 134"
+        },
+        {
+          "ballot": "co26-m-proposition-135",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Proposition 135"
+        },
+        {
+          "ballot": "co26-m-proposition-136",
+          "pick": "NO",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote NO on Proposition 136"
+        },
+        {
+          "ballot": "co26-m-proposition-137",
+          "pick": "YES",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote YES on Proposition 137"
+        },
+        {
+          "ballot": "co26-m-larimer-1a",
+          "pick": "YES",
+          "source": "https://www.progressivevotersguide.com/colorado/2026/general/county/larimer",
+          "quote": "Vote YES on 1A"
+        }
+      ]
+    },
+    {
+      "id": "co-brighter",
+      "name": "Brighter Colorado",
+      "kind": "advocacy",
+      "lean": "right",
+      "url": "https://brightercolorado.org/voterguide/",
+      "retrieved": "2026-10-31",
+      "about": "Brighter Colorado's \"2026 Conservative Voter Guide\", with recommendations on eight statewide measures (\"Paid for by Brighter Colorado\").",
+      "picks": [
+        {
+          "ballot": "co26-m-amendment-81",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-amendment-82",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-amendment-85",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-amendment-86",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-proposition-132",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-proposition-136",
+          "pick": "YES",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "Yes on 81, 82, 85, 86, 132 and 136."
+        },
+        {
+          "ballot": "co26-m-amendment-87",
+          "pick": "NO",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "No on 87 and NN."
+        },
+        {
+          "ballot": "co26-m-proposition-nn",
+          "pick": "NO",
+          "source": "https://brightercolorado.org/voterguide/",
+          "quote": "No on 87 and NN."
+        }
+      ]
     }
   ]
 }
