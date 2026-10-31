@@ -18,7 +18,7 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <Link href="/">
               <Image
-                src="/moleses-2.png"
+                src="/moleses.png"
                 alt="Moleses"
                 width={60}
                 height={60}
@@ -29,7 +29,7 @@ export default function Header() {
             <Link href="/" className="hover:opacity-80 transition-opacity">
               <div>
                 <h1 className="text-2xl font-bold text-gray-800">The Voter Guider</h1>
-                <p className="text-sm text-gray-600">Know your whole ballot</p>
+                <p className="text-sm text-gray-600">Vote better. And easier.</p>
               </div>
             </Link>
           </div>

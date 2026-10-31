@@ -52,6 +52,7 @@ data/research/enrichment-builders/cache/
 data/research/comparison-builders/cache/
 data/research/glossary-builders/cache/
 data/research/measure-builders/cache/
+data/research/results-builders/cache/
 
 # local database for npm run dev:local
 /.local/

@@ -51,7 +51,7 @@ export default async function HomePage() {
         <div className="text-center mb-12">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-6">
             <Image
-              src="/moleses-2.png"
+              src="/moleses.png"
               alt="Moleses, our nearly blind mole wizard, squinting through thick glasses"
               width={160}
               height={160}
@@ -59,11 +59,7 @@ export default async function HomePage() {
               priority
             />
             <div>
-              <h2 className="text-4xl font-bold text-gray-800 mb-4">Know Your Whole Ballot</h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Every race and measure on your ballot, from Congress to city council, sourced from
-                official election offices. Build a guide with your picks and notes, and share it.
-              </p>
+              <h2 className="text-4xl font-bold text-gray-800 mb-4">Vote better. And easier.</h2>
             </div>
           </div>
         </div>
