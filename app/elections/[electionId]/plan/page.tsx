@@ -9,6 +9,7 @@ import { planFor, TIERS } from "@/lib/plan";
 import { BallotHeader, outlineButton } from "@/components/ballot/Paper";
 import { contestDomId, isSettled, navLabel, orderForBallot, pickLabel, toStatus, type ChoiceValue } from "@/components/ballot/ballot";
 import PlanList, { type PlanListTier } from "@/components/plan/PlanList";
+import { MEASURE_TOPICS } from "@/lib/measureTopics";
 
 interface Props {
   params: Promise<{ electionId: string }>;
@@ -79,7 +80,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
       const choice = choices[r.item.id];
       return {
         id: r.item.id,
-        label: navLabel(r.item),
+        label: MEASURE_TOPICS[r.item.id] ? `${navLabel(r.item)}: ${MEASURE_TOPICS[r.item.id]}` : navLabel(r.item),
         href: `${ballotHref}#${contestDomId(r.item)}`,
         reasons: r.reasons,
         stakes: r.stakes && { grade: r.stakes.grade, money: r.stakes.money?.plain ?? null },

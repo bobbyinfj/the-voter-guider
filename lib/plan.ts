@@ -45,7 +45,8 @@ const local = (item: BallotItem) => !['state', 'federal'].includes(levelOf(item)
 export function planRow(item: BallotItem & { districtType?: string | null }, badges?: Record<string, unknown[]>): PlanRow {
   const base = { item, stakes: null, affects: null, somePlaces: !!item.districtType }
   if (!isMeasure(item) && item.office?.candidates.length === 1) {
-    return { ...base, tier: 'quick', reasons: ['Only one candidate: your vote won’t change who wins'] }
+    // Nothing to decide, so no need to ask whether it's on your ballot
+    return { ...base, tier: 'quick', reasons: ['Only one candidate: your vote won’t change who wins'], somePlaces: false }
   }
   if (item.type === 'retention') {
     const found = raceExtrasOf(item.metadata)?.evaluation
