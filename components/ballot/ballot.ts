@@ -266,6 +266,17 @@ export function groupRuns(items: BallotItem[]): BallotItem[][] {
   return runs
 }
 
+// Facts that tell you how much time a contest needs, from data the bundle already has: a measure
+// that needs more than a majority (its official "passes" line) and a race with one candidate
+export function quickFacts(item: BallotItem): { label: string; title: string }[] {
+  const facts: { label: string; title: string }[] = []
+  const passes = meta(item).passes
+  const share = typeof passes === 'string' ? passes.match(/(\d+) percent/)?.[1] : undefined
+  if (share) facts.push({ label: `Needs ${share}%`, title: `${passes} (official voter guide)` })
+  if (!isMeasure(item) && item.office?.candidates.length === 1) facts.push({ label: 'Unopposed', title: 'Only one candidate is on the ballot' })
+  return facts
+}
+
 export function contestLabel(item: BallotItem): string {
   const printed = layoutOf(item)
   if (printed?.group) return item.title

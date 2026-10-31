@@ -30,6 +30,7 @@ import {
   layoutOf,
   markOf,
   optionList,
+  quickFacts,
   stepMark,
   STATUS_WORDS,
   type BallotCandidate,
@@ -836,7 +837,18 @@ export default function Contest({
       <ContestHead
         heading={heading}
         instructions={instructions}
-        titleAside={glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+        titleAside={
+          <>
+            {glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+            {/* Not printed on the ballot: a measure's vote threshold when it isn't a majority */}
+            {isMeasure(first) &&
+              quickFacts(first).map((fact) => (
+                <span key={fact.label} title={fact.title} className="ml-1 whitespace-nowrap rounded bg-sky-100 px-1 align-middle text-xs font-normal text-sky-900 print:hidden">
+                  {fact.label}
+                </span>
+              ))}
+          </>
+        }
       >
         <div className="flex shrink-0 items-center gap-1 print:hidden">
           {decided && (
