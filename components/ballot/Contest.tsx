@@ -671,6 +671,7 @@ function Enhancements({
 }) {
   const measure = isMeasure(item)
   const official = measure ? measureOfficial(item.metadata) : {}
+  const summary = measure && item.type !== 'retention' ? outcomeOf(item.id) : undefined
   const source = official.sourceUrl ?? layoutOf(item)?.contestSource ?? layoutOf(item)?.source
   const selection = choice?.selection
   const people = item.office?.candidates ?? []
@@ -697,13 +698,17 @@ function Enhancements({
       )}
       {measure ? (
         <>
-          {/* Retention questions all read alike; their Yes/No is in the Review sheet and exports */}
-          {outcomeOf(item.id) && !/-m-retain-/.test(item.id) && (
-            <MeasureOutcomes outcome={outcomeOf(item.id)!} selection={selection} />
+          {/* Our Yes/No summary, with the official wording in its popover instead of beside it. Retention
+              questions all read alike; theirs is in the Review sheet and exports */}
+          {summary ? (
+            <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+          ) : (
+            <>
+              {item.description && <p>{item.description}</p>}
+              <MeasureExplainer official={{ ...official, sourceUrl: null }} />
+            </>
           )}
-          {item.description && <p>{item.description}</p>}
           <LinkedMeasures measureId={item.id} />
-          <MeasureExplainer official={{ ...official, sourceUrl: null }} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
           {raceExtrasOf(item.metadata)?.evaluation && <JudgeEvaluation evaluation={raceExtrasOf(item.metadata)!.evaluation!} />}
           <OfficialDocs docs={documentsOf(item.metadata)} label="From the county's official voter information" />
