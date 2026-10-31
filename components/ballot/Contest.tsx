@@ -48,6 +48,7 @@ import { taxRatesFor } from '@/lib/taxRates'
 import TaxRates from './TaxRates'
 import MeasureOutcomes from './MeasureOutcomes'
 import { outcomeOf } from '@/lib/measureOutcomes'
+import LinkedMeasures from './LinkedMeasures'
 import { CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -701,6 +702,7 @@ function Enhancements({
             <MeasureOutcomes outcome={outcomeOf(item.id)!} selection={selection} />
           )}
           {item.description && <p>{item.description}</p>}
+          <LinkedMeasures measureId={item.id} />
           <MeasureExplainer official={{ ...official, sourceUrl: null }} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
           {raceExtrasOf(item.metadata)?.evaluation && <JudgeEvaluation evaluation={raceExtrasOf(item.metadata)!.evaluation!} />}

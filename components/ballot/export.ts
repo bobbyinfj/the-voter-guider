@@ -13,6 +13,7 @@ import {
   type ChoiceValue,
 } from './ballot'
 import { ifPickWins, outcomeOf } from '@/lib/measureOutcomes'
+import { linkedWith } from '@/lib/linkedMeasures'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
 // have a ? on (or haven't got to) first, with a neutral request for help researching them. Measures
@@ -88,6 +89,7 @@ export function helpRequestText({ electionTitle, date, sections, choices, link }
         if (options.length) lines.push(`    Choices: ${options.join(' / ')}${!isMeasure(item) && options.length === 1 ? ' (only one candidate)' : ''}`)
         const outcome = outcomeOf(item.id)
         if (outcome) lines.push(`    If Yes wins: ${outcome.yes}`, `    If No wins: ${outcome.no}`)
+        for (const { group, others } of linkedWith(item.id)) lines.push(`    Linked with ${others.map((m) => m.label).join(', ')}: ${group.note}`)
       } else if (ifPickWins(item.id, choice?.selection)) {
         lines.push(`    If it wins: ${ifPickWins(item.id, choice?.selection)}`)
       }
