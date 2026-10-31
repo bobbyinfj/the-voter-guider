@@ -1,0 +1,85 @@
+{
+ "about": "Who a measure affects, in one plain line (a Voter Guider summary of the official analysis, read through lib/plan.ts). who: everyone = it reaches everyone who votes on it (say how); some = it matters if something applies to you (say what). Dollar figures are from the source. Colorado only so far.",
+ "measures": {
+  "co26-m-amendment-87": {
+   "who": "everyone",
+   "text": "Every income tax filer. The Blue Book estimates an average cut of $1 to $325 a year for incomes under $500,000, and an average increase of about $26,000 for incomes of $1 million or more.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-nn": {
+   "who": "everyone",
+   "text": "Every taxpayer: no TABOR refund for 2027 and 2028 (for a single filer earning $100,000, $28 and $68), with the money going to schools and children's programs.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-137": {
+   "who": "everyone",
+   "text": "Every taxpayer, through TABOR refunds $26 to $83 smaller per single filer in 2027-28; matters more if you use Colorado's parks, trails and wildlife areas.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-136": {
+   "who": "some",
+   "text": "Matters only if Amendment 87 also passes; on its own it doesn't change what anyone pays.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-larimer-1a": {
+   "who": "everyone",
+   "text": "Everyone who shops in Larimer County: 30 cents more per $100 on most purchases (not groceries, gas, diapers or prescriptions).",
+   "source": "https://www.larimer.gov/sites/default/files/2026ge-larimer-county-sample-ballot.pdf"
+  },
+  "co26-m-frprd-7a": {
+   "who": "everyone",
+   "text": "Everyone who shops in the rail district, Fort Collins included: about 33 cents more per $100 on most purchases; matters more if you'd ride the train.",
+   "source": "https://www.larimer.gov/sites/default/files/2026ge-larimer-county-sample-ballot.pdf"
+  },
+  "co26-m-amendment-84": {
+   "who": "everyone",
+   "text": "Every mail voter in federal and state elections: one more number to write on the ballot envelope.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-amendment-85": {
+   "who": "everyone",
+   "text": "Every voter, through how future state and local ballot questions are worded.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-amendment-86": {
+   "who": "everyone",
+   "text": "Every voter, through whether your congressional district can be redrawn between census years.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-amendment-81": {
+   "who": "some",
+   "text": "People charged with crimes whose lawful presence can't be confirmed, and the police, jails and prosecutors who would have to check and notify.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-amendment-82": {
+   "who": "some",
+   "text": "Matters most if you heat or cook with natural gas, or follow state energy rules.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-amendment-83": {
+   "who": "some",
+   "text": "Matters most if you hunt or fish, or care how Colorado manages wildlife.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-132": {
+   "who": "some",
+   "text": "People charged with fentanyl crimes, and the courts and prisons that handle them.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-133": {
+   "who": "some",
+   "text": "People convicted of child sex trafficking, including buyers.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-134": {
+   "who": "some",
+   "text": "Students who play school or college sports, transgender students most directly.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  },
+  "co26-m-proposition-135": {
+   "who": "some",
+   "text": "Minors who would seek these surgeries, and their families and doctors.",
+   "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf"
+  }
+ }
+}
