@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, CheckCircle2, Circle, CircleHelp, MinusCircle, X } from 'lucide-react'
-import { ABSTAIN, NOTES_ONLY, contestDomId, isPick, isSettled, isUnsure, navLabel, type BallotSection, type ChoiceValue } from './ballot'
+import { ABSTAIN, NOTES_ONLY, contestDomId, isPick, isSettled, isUnsure, navLabel, quickFacts, type BallotSection, type ChoiceValue } from './ballot'
 import { MEASURE_TOPICS } from '@/lib/measureTopics'
 
 interface BallotNavProps {
@@ -35,6 +35,7 @@ export default function BallotNav({ sections, choices, activeId, onJump }: Ballo
                 const Icon = !selection ? Circle : selection === ABSTAIN ? MinusCircle : unsure ? CircleHelp : CheckCircle2
                 const vote = selection === 'YES' || selection === 'NO' ? selection : null
                 const status = choices[item.id]?.status ?? 'decided'
+                const facts = quickFacts(item)
                 return (
                   <li key={item.id}>
                     <a
@@ -60,8 +61,19 @@ export default function BallotNav({ sections, choices, activeId, onJump }: Ballo
                       )}
                       <span className="min-w-0" title={MEASURE_TOPICS[item.id] ? item.title : undefined}>
                         <span className="block">{navLabel(item)}</span>
-                        {/* A state measure's topic, in words from its official title (lib/measureTopics.ts) */}
-                        {MEASURE_TOPICS[item.id] && <span className="block text-xs text-gray-500">{MEASURE_TOPICS[item.id]}</span>}
+                        {/* A state measure's topic, in words from its official title (lib/measureTopics.ts),
+                            then "Needs 55%" / "Unopposed" (quickFacts) */}
+                        {(MEASURE_TOPICS[item.id] || facts.length > 0) && (
+                          <span className="block text-xs text-gray-500">
+                            {MEASURE_TOPICS[item.id]}
+                            {facts.map((fact, i) => (
+                              <span key={fact.label} title={fact.title} className="text-sky-800">
+                                {MEASURE_TOPICS[item.id] || i > 0 ? ' · ' : ''}
+                                {fact.label}
+                              </span>
+                            ))}
+                          </span>
+                        )}
                       </span>
                     </a>
                   </li>

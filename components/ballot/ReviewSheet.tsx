@@ -1,6 +1,7 @@
 'use client'
 
 import { ABSTAIN, isSettled, contestLabel, pickLabel, type BallotSection, type ChoiceValue } from './ballot'
+import { ifPickWins } from '@/lib/measureOutcomes'
 
 interface ReviewSheetProps {
   sections: BallotSection[]
@@ -30,6 +31,10 @@ export default function ReviewSheet({ sections, choices, readOnly, onEdit }: Rev
                     }`}
                   >
                     {choice ? pickLabel(choice, item) : 'No choice yet'}
+                    {/* What your side does if it wins (Voter Guider summary, lib/measureOutcomes.ts) */}
+                    {ifPickWins(item.id, choice?.selection) && (
+                      <span className="block text-xs font-normal text-sky-900">If it wins: {ifPickWins(item.id, choice?.selection)}</span>
+                    )}
                     {choice?.notes && <span className="block text-xs font-normal text-gray-600 whitespace-pre-line">{choice.notes}</span>}
                     {Object.entries(choice?.candidateNotes ?? {}).map(([name, note]) => (
                       <span key={name} className="block text-xs font-normal text-gray-600 whitespace-pre-line">

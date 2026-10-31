@@ -32,6 +32,7 @@ import {
   layoutOf,
   markOf,
   optionList,
+  quickFacts,
   stepMark,
   STATUS_WORDS,
   type BallotCandidate,
@@ -45,6 +46,8 @@ import OfficeExplainer, { OfficeExplainerButton } from './OfficeExplainer'
 import { glossaryForItem } from '@/lib/glossary'
 import { taxRatesFor } from '@/lib/taxRates'
 import TaxRates from './TaxRates'
+import MeasureOutcomes from './MeasureOutcomes'
+import { outcomeOf } from '@/lib/measureOutcomes'
 import { CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -693,6 +696,10 @@ function Enhancements({
       )}
       {measure ? (
         <>
+          {/* Retention questions all read alike; their Yes/No is in the Review sheet and exports */}
+          {outcomeOf(item.id) && !/-m-retain-/.test(item.id) && (
+            <MeasureOutcomes outcome={outcomeOf(item.id)!} selection={selection} />
+          )}
           {item.description && <p>{item.description}</p>}
           <MeasureExplainer official={{ ...official, sourceUrl: null }} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
@@ -838,7 +845,18 @@ export default function Contest({
       <ContestHead
         heading={heading}
         instructions={instructions}
-        titleAside={glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+        titleAside={
+          <>
+            {glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+            {/* Not printed on the ballot: a measure's vote threshold when it isn't a majority */}
+            {isMeasure(first) &&
+              quickFacts(first).map((fact) => (
+                <span key={fact.label} title={fact.title} className="ml-1 whitespace-nowrap rounded bg-sky-100 px-1 align-middle text-xs font-normal text-sky-900 print:hidden">
+                  {fact.label}
+                </span>
+              ))}
+          </>
+        }
       >
         <div className="flex shrink-0 items-center gap-1 print:hidden">
           {decided && (

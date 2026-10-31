@@ -12,9 +12,11 @@ import {
   type BallotSection,
   type ChoiceValue,
 } from './ballot'
+import { ifPickWins, outcomeOf } from '@/lib/measureOutcomes'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
-// have a ? on (or haven't got to) first, with a neutral request for help researching them.
+// have a ? on (or haven't got to) first, with a neutral request for help researching them. Measures
+// carry our one-line summary of what happens if each side wins (lib/measureOutcomes.ts).
 
 type Choices = Record<string, ChoiceValue | undefined>
 
@@ -41,6 +43,8 @@ export function guideText({ guideTitle, electionTitle, date, sections, choices }
     for (const ballot of section.items) {
       const choice = choices[ballot.id]
       lines.push(`  ${contestLabel(ballot)}: ${choice ? pickLabel(choice, ballot) : '(no choice)'}`)
+      const wins = ifPickWins(ballot.id, choice?.selection)
+      if (wins) lines.push(`    If it wins: ${wins}`)
       lines.push(...noteLines(choice))
     }
     lines.push('')
@@ -82,6 +86,10 @@ export function helpRequestText({ electionTitle, date, sections, choices, link }
           ? (layoutOf(item)?.responses ?? ['Yes', 'No'])
           : (item.office?.candidates.map((c) => c.name) ?? optionList(item.options))
         if (options.length) lines.push(`    Choices: ${options.join(' / ')}${!isMeasure(item) && options.length === 1 ? ' (only one candidate)' : ''}`)
+        const outcome = outcomeOf(item.id)
+        if (outcome) lines.push(`    If Yes wins: ${outcome.yes}`, `    If No wins: ${outcome.no}`)
+      } else if (ifPickWins(item.id, choice?.selection)) {
+        lines.push(`    If it wins: ${ifPickWins(item.id, choice?.selection)}`)
       }
       lines.push(...noteLines(choice))
     }
