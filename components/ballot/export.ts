@@ -12,6 +12,7 @@ import {
   type BallotSection,
   type ChoiceValue,
 } from './ballot'
+import { linkedWith } from '@/lib/linkedMeasures'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
 // have a ? on (or haven't got to) first, with a neutral request for help researching them.
@@ -82,6 +83,7 @@ export function helpRequestText({ electionTitle, date, sections, choices, link }
           ? (layoutOf(item)?.responses ?? ['Yes', 'No'])
           : (item.office?.candidates.map((c) => c.name) ?? optionList(item.options))
         if (options.length) lines.push(`    Choices: ${options.join(' / ')}${!isMeasure(item) && options.length === 1 ? ' (only one candidate)' : ''}`)
+        for (const { group, others } of linkedWith(item.id)) lines.push(`    Linked with ${others.map((m) => m.label).join(', ')}: ${group.note}`)
       }
       lines.push(...noteLines(choice))
     }
