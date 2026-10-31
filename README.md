@@ -56,7 +56,14 @@ npm run seed                        # load the election bundles
 npm run dev
 ```
 
-A throwaway local database works fine:
+No database at all? This runs the site on an in-process Postgres (PGlite) kept in `.local/`,
+migrated and seeded from `data/` (re-seeded whenever `data/` changes), and never reads `.env.local`:
+
+```bash
+npm run dev:local                   # -- --reset starts from an empty database
+```
+
+A throwaway local Postgres works fine too:
 
 ```bash
 docker run -d --name voter-guider-pg -e POSTGRES_PASSWORD=localdev -e POSTGRES_DB=voter_guider -p 5433:5432 postgres:17
