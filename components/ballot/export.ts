@@ -14,6 +14,7 @@ import {
 } from './ballot'
 import { ifPickWins, outcomeOf } from '@/lib/measureOutcomes'
 import { impactLines } from '@/lib/plan'
+import { PICKS_HEADER } from './importPicks'
 import { linkedWith } from '@/lib/linkedMeasures'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
@@ -104,6 +105,7 @@ export function helpRequestText({ electionTitle, date, sections, choices, link }
     'Please go through the "no clue yet" and "not sure" contests one at a time, in the order listed, then the ones I haven\'t looked at. For each: what the office or measure does or would change, who or what the choices are and how they differ, the strongest arguments on each side, and one or two good sources with a sentence on what each says.',
     "After each one, ask me where I'm leaning before moving on. Keep a running list of my picks, each with a sentence on what happens if it wins, so I can see them all at the end.",
     "Don't tell me how to vote, and say where the information is thin or disputed.",
+    `When we're done, end with the line ${PICKS_HEADER} and then my picks, one per line, using the contest names as written below: "<contest>: <my choice> (decided or leaning) — <my reason, if I gave one>". I'll paste that list back into the Voter Guider.`,
     '',
   ]
   for (const [group, lines] of groups) if (lines.length) out.push(`${HEADINGS[group]} (${groupCount(lines)})`, ...lines, '')

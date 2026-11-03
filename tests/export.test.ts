@@ -29,6 +29,8 @@ const info = {
 test('Copy for an AI: stuck contests first, with their choices and notes; asks for sources, not a pick', () => {
   const text = helpRequestText({ ...info, link: 'https://example.test/elections/x' })
   assert.ok(text.includes("Don't tell me how to vote"))
+  // and ends by asking for a list the voter can paste back (importPicks.ts)
+  assert.ok(text.includes('end with the line MY PICKS'))
   const order = ['NO CLUE YET', 'NOT SURE', "HAVEN'T LOOKED AT YET", 'DECIDED'].map((h) => text.indexOf(h))
   assert.deepEqual([...order].sort((a, b) => a - b), order)
   assert.ok(order.every((i) => i > 0))
