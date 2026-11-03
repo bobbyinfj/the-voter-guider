@@ -28,7 +28,8 @@ import BallotNav from '@/components/ballot/BallotNav'
 import ReviewSheet from '@/components/ballot/ReviewSheet'
 import CompareSheet from '@/components/compare/CompareSheet'
 import GuideRatingsPanel from '@/components/ballot/GuideRatings'
-import { byStakes, stakesOf } from '@/components/ballot/stakes'
+import { stakesOf } from '@/components/ballot/stakes'
+import { planSections } from '@/lib/plan'
 import type { QuizOnBallot } from '@/lib/quiz/ballot'
 import type { BadgeMap } from '@/lib/scorecard'
 import { NotABallotStamp, PrintWatermark } from '@/components/Moleses'
@@ -177,10 +178,11 @@ export default function BallotTracker({
     if (el) scrollToElement(el, 'auto')
   }
   const printedSections = useMemo(() => groupSections(ballots), [ballots])
-  // Ballot order unless the reader asks for measures by importance, which only Expanded shows
+  // Ballot order unless the reader asks for priority groups (lib/plan.ts: worth a closer look, a few
+  // minutes, quick calls; ballot order inside each), which Quick and Expanded view show
   const sortedByImportance = (view === 'expanded' || view === 'quick') && byImportance
   const sections = useMemo(
-    () => (sortedByImportance ? byStakes(printedSections, badges) : printedSections),
+    () => (sortedByImportance ? planSections(printedSections, badges) : printedSections),
     [printedSections, sortedByImportance, badges],
   )
   const hasGradedMeasures = useMemo(() => ballots.some((b) => stakesOf(b)), [ballots])
@@ -701,7 +703,11 @@ export default function BallotTracker({
             <div className={`border-t border-gray-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 print:bg-white ${sortedByImportance ? '' : 'print:hidden'}`}>
               {sortedByImportance ? (
                 <>
-                  Measures are sorted by importance here, not in ballot order.{' '}
+                  Grouped by where your time matters most, by{' '}
+                  <a href="/how-we-score#priority" className="underline">
+                    a written rule
+                  </a>{' '}
+                  that never looks at topic or side; ballot order inside each group.{' '}
                   <button type="button" onClick={() => setByImportance(false)} className="font-semibold underline print:hidden">
                     Back to ballot order
                   </button>
@@ -713,13 +719,13 @@ export default function BallotTracker({
                     type="button"
                     onClick={() => {
                       setByImportance(true)
-                      if (view === 'basic') chooseDensity('expanded')
+                      if (view === 'basic') chooseDensity('quick')
                     }}
                     className="font-semibold underline"
                   >
-                    Sort measures by importance
+                    Group the ballot by priority
                   </button>{' '}
-                  to see the biggest ones first.
+                  to see what&apos;s worth a closer look, what takes a few minutes, and what&apos;s a quick call.
                 </>
               )}
             </div>

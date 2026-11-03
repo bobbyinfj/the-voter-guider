@@ -9,6 +9,7 @@ import { FilePlus2, Share2 } from 'lucide-react'
 import BallotTracker from '@/components/BallotTracker'
 import DistrictPicker from '@/components/DistrictPicker'
 import { orderForBallot, type BallotItem } from '@/components/ballot/ballot'
+import { DistrictAskContext } from '@/components/ballot/PlanNotes'
 import { districtOptions, matchesSelection, parseDistrictSelection, scopesOf, type DistrictOption, type DistrictSelection } from '@/lib/districts'
 import type { DistrictMaps } from '@/lib/maps'
 import { useGuideEditor, type EditableGuide } from './useGuideEditor'
@@ -193,6 +194,7 @@ export default function ElectionGuide({
       ) : (
         <PartySignalContext.Provider value={signals}>
         <GuideRatingsContext.Provider value={readOnly ? null : ratingsValue}>
+        <DistrictAskContext.Provider value={readOnly || options.length === 0 ? null : { selection: districts, options, onChange: changeDistrict }}>
           <BallotTracker
             ballots={items}
             guideTitle={guide?.title ?? `My ballot: ${election.title}`}
@@ -221,6 +223,7 @@ export default function ElectionGuide({
             onStatusChange={editor.setStatus}
             onCandidateNote={editor.setCandidateNote}
           />
+        </DistrictAskContext.Provider>
         </GuideRatingsContext.Provider>
         </PartySignalContext.Provider>
       )}

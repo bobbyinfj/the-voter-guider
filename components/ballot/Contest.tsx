@@ -60,6 +60,7 @@ import MeasureOutcomes from './MeasureOutcomes'
 import { outcomeOf } from '@/lib/measureOutcomes'
 import LinkedMeasures from './LinkedMeasures'
 import { askAboutContestUrl } from '@/lib/askContest'
+import { AffectsLine, DistrictAsk, PlanReason } from './PlanNotes'
 import { BadgePill, CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -252,7 +253,8 @@ function BesideRow({
 
 // Expanded view, above the candidates: what the job is, beside any debate with everyone in it.
 // Retention questions repeat a heading per division, so they keep just the heading's popover.
-const firstSentence = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text
+// A period after a lone capital ("U.S.") doesn't end the sentence
+const firstSentence = (text: string) => text.match(/^.+?(?<!\b[A-Z])[.!?](?=\s|$)/)?.[0] ?? text
 
 // Quick view, above the choices: the job in one sentence, and the way into everything else
 function QuickIntro({ item, onExpand }: { item: BallotItem; onExpand?: () => void }) {
@@ -283,6 +285,7 @@ function QuickMeasure({ item, stakes, selection }: { item: BallotItem; stakes: S
       {summary ? (
         <div className="space-y-0.5 px-2 pt-1 font-sans text-sm leading-snug">
           <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+          <AffectsLine item={item} />
           {official.fiscalImpact && <p><span className="font-semibold">Cost and funding:</span> {official.fiscalImpact}</p>}
         </div>
       ) : (official.yesMeans || official.noMeans || official.fiscalImpact) && (
@@ -764,7 +767,10 @@ function Enhancements({
           {/* Our Yes/No summary, with the official wording in its popover instead of beside it. Retention
               questions all read alike; theirs is in the Review sheet and exports */}
           {summary ? (
-            <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+            <>
+              <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+              <AffectsLine item={item} />
+            </>
           ) : (
             <>
               {item.description && <p>{item.description}</p>}
@@ -996,6 +1002,8 @@ export default function Contest({
       </ContestHead>
       {wide && <ContestIntro item={first} />}
       {quick && <QuickIntro item={first} onExpand={onExpand && (() => onExpand(contestDomId(first)))} />}
+      {(quick || wide) && <DistrictAsk item={first} />}
+      {(quick || wide) && <PlanReason item={first} />}
       {(quick || wide) && <PartySignalNote item={first} />}
       {(quick || wide) && <JobAnswers item={first} />}
       {(quick || wide) && isRatedJudgeRace(first) && <BarRatingNote tie={barRatingTie(first)} />}

@@ -1,18 +1,18 @@
-import { isMeasure, levelOf, quickFacts, type BallotItem } from '@/components/ballot/ballot'
+import { isMeasure, levelOf, quickFacts, type BallotItem, type BallotSection } from '@/components/ballot/ballot'
 import { stakesOf } from '@/components/ballot/stakes'
 import type { Stakes } from './stakes'
 import { linkedWith } from './linkedMeasures'
 import { evaluationMeets, raceExtrasOf, type JudgeEvaluation } from './profile'
 import affectsData from '../data/measures/affects.json'
 
-// "Plan your ballot" (/elections/[id]/plan): every contest sorted by where a voter's time goes
-// furthest, by a written rule that never looks at topic or side (spelled out on the page):
+// Priority groups for the ballot (BallotTracker's "Short on time?" switch): every contest in one of
+// three groups by a written rule that never looks at topic or side (explained on /how-we-score),
+// in ballot order within each group, the order a voter fills in the paper ballot:
+//   Worth a closer look: ballot measures, which change the law directly, then contested local
+//     races, where fewer voters decide.
+//   A few minutes: contested state and federal races.
 //   Quick calls: one candidate (the vote can't change who wins), and retention questions where the
 //     state's evaluation found the judge meets standards (voters almost always keep them).
-//   Worth a closer look: ballot measures, which change the law directly (highest stakes grade first,
-//     lib/stakes.ts, with linked measures kept together), then contested local races, where fewer
-//     voters decide.
-//   A few minutes: contested state and federal races.
 export type Tier = 'look' | 'minutes' | 'quick'
 
 export interface Affects {
@@ -33,6 +33,8 @@ export interface PlanRow {
 }
 
 const AFFECTS = affectsData.measures as Record<string, Affects>
+
+export const affectsOf = (measureId: string): Affects | null => AFFECTS[measureId] ?? null
 
 // Sourced in data/glossary/offices.json (co-judge-retention, ca-justice-retention)
 const KEPT: Record<string, string> = {
@@ -68,31 +70,27 @@ export function planRow(item: BallotItem & { districtType?: string | null }, bad
 }
 
 export const TIERS: { tier: Tier; title: string; about: string }[] = [
-  { tier: 'look', title: 'Worth a closer look', about: 'Ballot measures change the law directly, biggest stakes first. Then local races, where fewer voters decide.' },
-  { tier: 'minutes', title: 'A few minutes', about: 'Contested state and federal races.' },
-  { tier: 'quick', title: 'Quick calls', about: 'Only one candidate, or judges the state’s evaluation found meet standards.' },
+  { tier: 'look', title: '1. Worth a closer look', about: 'Ballot measures, which change the law directly, and contested local races, where fewer voters decide. In ballot order.' },
+  { tier: 'minutes', title: '2. A few minutes', about: 'Contested state and federal races. In ballot order.' },
+  { tier: 'quick', title: '3. Quick calls', about: 'Only one candidate, so your vote won’t change who wins, and judges the state’s evaluation found meet standards.' },
 ]
 
-// Rows in each tier, in the order to take them: measures by stakes score (ties keep ballot order),
-// each linked measure pulled up beside the first of its group, then local races; other tiers keep
-// ballot order
+// Rows in each group, in ballot order
 export function planFor(items: BallotItem[], badges?: Record<string, Record<string, unknown[]>> | null): { tier: Tier; rows: PlanRow[] }[] {
   const rows = items.map((item) => planRow(item, badges?.[item.id]))
-  return TIERS.map(({ tier }) => {
-    const inTier = rows.filter((r) => r.tier === tier)
-    if (tier !== 'look') return { tier, rows: inTier }
-    const measures = inTier.filter((r) => isMeasure(r.item) && r.item.type !== 'retention').sort((a, b) => (b.stakes?.score ?? 0) - (a.stakes?.score ?? 0))
-    const ordered: PlanRow[] = []
-    for (const row of measures) {
-      if (ordered.includes(row)) continue
-      ordered.push(row)
-      for (const { others } of linkedWith(row.item.id)) {
-        for (const other of others) {
-          const partner = measures.find((r) => r.item.id === other.id)
-          if (partner && !ordered.includes(partner)) ordered.push(partner)
-        }
-      }
-    }
-    return { tier, rows: [...ordered, ...inTier.filter((r) => !measures.includes(r))] }
-  })
+  return TIERS.map(({ tier }) => ({ tier, rows: rows.filter((r) => r.tier === tier) }))
+}
+
+// The ballot's sections regrouped under the three headings (empty groups left out), each with a
+// line saying what's in it
+export function planSections(sections: BallotSection[], badges?: Record<string, Record<string, unknown[]>> | null): BallotSection[] {
+  return planFor(
+    sections.flatMap((s) => s.items),
+    badges,
+  )
+    .filter(({ rows }) => rows.length > 0)
+    .map(({ tier, rows }) => {
+      const { title, about } = TIERS.find((t) => t.tier === tier)!
+      return { key: `plan-${tier}`, label: title, subsection: about, items: rows.map((r) => r.item) }
+    })
 }

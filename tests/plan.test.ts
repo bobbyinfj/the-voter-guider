@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { planFor, planRow } from '../lib/plan'
+import { planFor, planRow, planSections } from '../lib/plan'
 import type { BallotItem } from '../components/ballot/ballot'
 
 // The planning list's rule (lib/plan.ts), on the Colorado bundle's real contests
@@ -34,9 +34,21 @@ test('a district race asks whether it is on your ballot', () => {
   assert.equal(planRow(race('co26-governor')).somePlaces, false)
 })
 
-test('linked measures sit together, whatever their stakes', () => {
-  const items = ['co26-m-proposition-136', 'co26-m-amendment-84', 'co26-m-amendment-87', 'co26-m-proposition-132'].map(measure)
-  const look = planFor(items).find((t) => t.tier === 'look')!.rows.map((r) => r.item.id)
-  const i = look.indexOf('co26-m-amendment-87')
-  assert.equal(Math.abs(look.indexOf('co26-m-proposition-136') - i), 1, look.join(', '))
+test('groups keep ballot order, and linked measures say so instead of moving', () => {
+  const ids = ['co26-m-amendment-84', 'co26-m-amendment-87', 'co26-m-proposition-132', 'co26-m-proposition-136']
+  const look = planFor(ids.map(measure)).find((t) => t.tier === 'look')!.rows
+  assert.deepEqual(look.map((r) => r.item.id), ids)
+  assert.ok(look[3].reasons.includes('Decide with Amendment 87'))
+})
+
+test('planSections regroups the ballot under the three headings, leaving out empty ones', () => {
+  const sections = planSections([
+    { key: 'county', label: 'County', items: [race('co26-larimer-sheriff'), race('co26-larimer-commissioner-1')] },
+    { key: 'state', label: 'State', items: [measure('co26-m-amendment-87'), race('co26-governor')] },
+  ])
+  assert.deepEqual(sections.map((s) => [s.label, s.items.map((i) => i.id)]), [
+    ['1. Worth a closer look', ['co26-larimer-commissioner-1-race', 'co26-m-amendment-87']],
+    ['2. A few minutes', ['co26-governor-race']],
+    ['3. Quick calls', ['co26-larimer-sheriff-race']],
+  ])
 })
