@@ -271,14 +271,21 @@ function QuickIntro({ item, onExpand }: { item: BallotItem; onExpand?: () => voi
   )
 }
 
-// Quick view, beside a measure: what each vote does, its stakes and the official money note
-function QuickMeasure({ item, stakes }: { item: BallotItem; stakes: Stakes | null }) {
+// Quick view, beside a measure: what each vote does (our plain summary, official wording a click
+// away), its stakes and the official money note
+function QuickMeasure({ item, stakes, selection }: { item: BallotItem; stakes: Stakes | null; selection?: string }) {
   const official = measureOfficial(item.metadata)
   const source = official.sourceUrl ?? layoutOf(item)?.contestSource
+  const summary = item.type !== 'retention' ? outcomeOf(item.id) : undefined
   return (
     <>
       {stakes && <StakesLine stakes={stakes} source={source} brief />}
-      {(official.yesMeans || official.noMeans || official.fiscalImpact) && (
+      {summary ? (
+        <div className="space-y-0.5 px-2 pt-1 font-sans text-sm leading-snug">
+          <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+          {official.fiscalImpact && <p><span className="font-semibold">Cost and funding:</span> {official.fiscalImpact}</p>}
+        </div>
+      ) : (official.yesMeans || official.noMeans || official.fiscalImpact) && (
         <div className="space-y-0.5 px-2 pt-1 font-sans text-sm leading-snug">
           {official.yesMeans && <p><span className="font-semibold">Yes:</span> {official.yesMeans}</p>}
           {official.noMeans && <p><span className="font-semibold">No:</span> {official.noMeans}</p>}
@@ -1025,7 +1032,7 @@ export default function Contest({
                   wide
                   aside={
                     <div className="space-y-1 pb-2">
-                      <QuickMeasure item={item} stakes={stakesOf(item, badges?.[item.id])} />
+                      <QuickMeasure item={item} stakes={stakesOf(item, badges?.[item.id])} selection={choice?.selection} />
                       <div className="px-2">
                         <MeasureBadges
                           yes={rankBadges(badges?.[item.id]?.YES ?? [], ratings)}
