@@ -12,9 +12,12 @@ import {
   type BallotSection,
   type ChoiceValue,
 } from './ballot'
+import { ifPickWins, outcomeOf } from '@/lib/measureOutcomes'
+import { linkedWith } from '@/lib/linkedMeasures'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
-// have a ? on (or haven't got to) first, with a neutral request for help researching them.
+// have a ? on (or haven't got to) first, with a neutral request to go through them one at a time. Measures
+// carry our one-line summary of what happens if each side wins (lib/measureOutcomes.ts).
 
 type Choices = Record<string, ChoiceValue | undefined>
 
@@ -41,6 +44,8 @@ export function guideText({ guideTitle, electionTitle, date, sections, choices }
     for (const ballot of section.items) {
       const choice = choices[ballot.id]
       lines.push(`  ${contestLabel(ballot)}: ${choice ? pickLabel(choice, ballot) : '(no choice)'}`)
+      const wins = ifPickWins(ballot.id, choice?.selection)
+      if (wins) lines.push(`    If it wins: ${wins}`)
       lines.push(...noteLines(choice))
     }
     lines.push('')
@@ -82,13 +87,22 @@ export function helpRequestText({ electionTitle, date, sections, choices, link }
           ? (layoutOf(item)?.responses ?? ['Yes', 'No'])
           : (item.office?.candidates.map((c) => c.name) ?? optionList(item.options))
         if (options.length) lines.push(`    Choices: ${options.join(' / ')}${!isMeasure(item) && options.length === 1 ? ' (only one candidate)' : ''}`)
+        // The official vote threshold, which AIs get wrong (Colorado amendments need 55%, statutes a majority)
+        const passes = (item.metadata as { passes?: unknown } | null)?.passes
+        if (typeof passes === 'string') lines.push(`    ${passes} (official voter guide)`)
+        const outcome = outcomeOf(item.id)
+        if (outcome) lines.push(`    If Yes wins: ${outcome.yes}`, `    If No wins: ${outcome.no}`)
+        for (const { group, others } of linkedWith(item.id)) lines.push(`    Linked with ${others.map((m) => m.label).join(', ')}: ${group.note}`)
+      } else if (ifPickWins(item.id, choice?.selection)) {
+        lines.push(`    If it wins: ${ifPickWins(item.id, choice?.selection)}`)
       }
       lines.push(...noteLines(choice))
     }
   const out = [
     `I'm working through my ballot for the ${electionTitle} (${date}). Below is where I am, from the Voter Guider (${link}).`,
-    'Please help me with the "no clue yet" and "not sure" contests first, then the ones I haven\'t looked at. For each one: what the office or measure does, who or what the choices are, and how they differ, with sources I can check.',
-    "Don't tell me how to vote. Ask me a few questions that would help me decide, and say where the information is thin or disputed.",
+    'Please go through the "no clue yet" and "not sure" contests one at a time, in the order listed, then the ones I haven\'t looked at. For each: what the office or measure does or would change, who or what the choices are and how they differ, the strongest arguments on each side, and one or two good sources with a sentence on what each says.',
+    "After each one, ask me where I'm leaning before moving on. Keep a running list of my picks, each with a sentence on what happens if it wins, so I can see them all at the end.",
+    "Don't tell me how to vote, and say where the information is thin or disputed.",
     '',
   ]
   for (const [group, lines] of groups) if (lines.length) out.push(`${HEADINGS[group]} (${groupCount(lines)})`, ...lines, '')

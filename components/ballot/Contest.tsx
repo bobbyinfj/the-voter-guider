@@ -23,6 +23,7 @@ import {
   UNSURE,
   WRITE_IN,
   choiceLabel,
+  contestLabel,
   candidateDomId,
   contestDomId,
   openingSentence,
@@ -33,6 +34,7 @@ import {
   layoutOf,
   markOf,
   optionList,
+  quickFacts,
   stepMark,
   barRatingTie,
   isRatedJudgeRace,
@@ -54,6 +56,10 @@ import { useGuideRatings } from './GuideRatings'
 import { rankBadges } from '@/lib/guideRatings'
 import { taxRatesFor } from '@/lib/taxRates'
 import TaxRates from './TaxRates'
+import MeasureOutcomes from './MeasureOutcomes'
+import { outcomeOf } from '@/lib/measureOutcomes'
+import LinkedMeasures from './LinkedMeasures'
+import { askAboutContestUrl } from '@/lib/askContest'
 import { BadgePill, CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -64,6 +70,8 @@ interface ContestProps {
   // One contest, or several questions printed under one heading (judicial retention)
   run: BallotItem[]
   electionId: string
+  // For the "Ask Claude about this contest" prompt
+  electionTitle?: string
   choices: Record<string, ChoiceValue>
   readOnly: boolean
   density: Density
@@ -691,6 +699,7 @@ function StatusPill({ status, onStatus }: { status: ChoiceStatus; onStatus: (sta
 function Enhancements({
   item,
   electionId,
+  electionTitle,
   choice,
   readOnly,
   open,
@@ -702,6 +711,7 @@ function Enhancements({
 }: {
   item: BallotItem
   electionId: string
+  electionTitle?: string
   choice?: ChoiceValue
   readOnly: boolean
   open: boolean
@@ -714,6 +724,7 @@ function Enhancements({
 }) {
   const measure = isMeasure(item)
   const official = measure ? measureOfficial(item.metadata) : {}
+  const summary = measure && item.type !== 'retention' ? outcomeOf(item.id) : undefined
   const source = official.sourceUrl ?? layoutOf(item)?.contestSource ?? layoutOf(item)?.source
   const selection = choice?.selection
   const people = item.office?.candidates ?? []
@@ -740,8 +751,17 @@ function Enhancements({
       )}
       {measure ? (
         <>
-          {item.description && <p>{item.description}</p>}
-          <MeasureExplainer official={{ ...official, sourceUrl: null }} />
+          {/* Our Yes/No summary, with the official wording in its popover instead of beside it. Retention
+              questions all read alike; theirs is in the Review sheet and exports */}
+          {summary ? (
+            <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+          ) : (
+            <>
+              {item.description && <p>{item.description}</p>}
+              <MeasureExplainer official={{ ...official, sourceUrl: null }} />
+            </>
+          )}
+          <LinkedMeasures measureId={item.id} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
           {raceExtrasOf(item.metadata)?.evaluation && <JudgeEvaluation evaluation={raceExtrasOf(item.metadata)!.evaluation!} />}
           <OfficialDocs docs={documentsOf(item.metadata)} label="From the county's official voter information" />
@@ -820,6 +840,23 @@ function Enhancements({
           </div>
         </div>
       )}
+      <p className="text-xs">
+        <a
+          href={askAboutContestUrl({
+            election: electionTitle,
+            contest: contestLabel(item),
+            text: measure ? (layoutOf(item)?.question ?? item.description) : null,
+            choices: measure ? ['Yes', 'No'] : people.map((c) => (c.party ? `${c.name} (${c.party})` : c.name)),
+            measure,
+          })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-700 underline"
+        >
+          Questions? Ask Claude about this contest ↗
+        </a>{' '}
+        <span className="text-gray-600">Claude&apos;s answer, not ours: we haven&apos;t checked it.</span>
+      </p>
     </Extra>
   )
 }
@@ -847,6 +884,7 @@ function clearPick(itemId: string, choice: ChoiceValue | undefined, onChange: Co
 export default function Contest({
   run,
   electionId,
+  electionTitle,
   choices,
   readOnly,
   density,
@@ -889,7 +927,18 @@ export default function Contest({
       <ContestHead
         heading={heading}
         instructions={instructions}
-        titleAside={glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+        titleAside={
+          <>
+            {glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+            {/* Not printed on the ballot: a measure's vote threshold when it isn't a majority */}
+            {isMeasure(first) &&
+              quickFacts(first).map((fact) => (
+                <span key={fact.label} title={fact.title} className="ml-1 whitespace-nowrap rounded bg-sky-100 px-1 align-middle text-xs font-normal text-sky-900 print:hidden">
+                  {fact.label}
+                </span>
+              ))}
+          </>
+        }
       >
         <div className="flex shrink-0 items-center gap-1 print:hidden">
           {decided && (
@@ -957,6 +1006,7 @@ export default function Contest({
           <Enhancements
             item={item}
             electionId={electionId}
+            electionTitle={electionTitle}
             choice={choice}
             readOnly={readOnly}
             open={open}

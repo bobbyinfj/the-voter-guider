@@ -262,6 +262,9 @@ npx prisma migrate deploy          # apply migrations
 npm run seed                       # every data/elections bundle + its stances, quiz, comparisons
 npm run dev
 ```
+No database: `npm run dev:local` (`scripts/dev-local.ts`) runs the site on PGlite in `.local/`, migrated and
+seeded from `data/` (again whenever `data/` changes; `-- --reset` starts over). It sets DATABASE_URL itself, so the
+shared Neon URL in `.env.local` is never read, and it's the database for browser checks.
 
 ## Important paths
 | Route | Purpose |

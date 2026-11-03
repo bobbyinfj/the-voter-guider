@@ -158,6 +158,9 @@ export default async function ElectionPage({ params, searchParams }: Props) {
               <a href={stepHref} className={outlineButton}>
                 Go through my ballot, one contest at a time
               </a>
+              <Link href={`/elections/${electionId}/plan${city ? `?city=${city}` : ""}`} className="text-sm text-blue-700 hover:underline">
+                Short on time? See which contests need it most
+              </Link>
               {hasQuiz && (
                 <Link href={quizHref} className="text-sm text-blue-700 hover:underline">
                   Or take the issues quiz ({election.quiz?.questions.length} questions)
