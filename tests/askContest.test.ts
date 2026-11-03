@@ -12,6 +12,7 @@ test('Ask Claude about a contest: its ballot text and choices, a neutral request
   assert.ok(prompt.includes('The ballot says: "Shall there be a change…?"'))
   assert.ok(prompt.includes('The choices are: Yes / No.'))
   assert.ok(prompt.includes("don't tell me how to vote"))
+  assert.ok(prompt.includes('before-and-after example'))
 })
 
 test('a race asks about the office and candidates; long ballot text is cut short', () => {

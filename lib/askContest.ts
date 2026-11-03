@@ -24,7 +24,7 @@ export function askAboutContestUrl({
     printed ? `The ballot says: "${printed}"` : '',
     choices.length ? `The choices are: ${choices.join(' / ')}.` : '',
     measure
-      ? 'Please explain it neutrally: what it would change, the strongest arguments on each side, who supports and opposes it and why, and how close the vote is likely to be.'
+      ? 'Please explain it neutrally: what it would change, the strongest arguments on each side, who supports and opposes it and why, and how close the vote is likely to be. If it changes a process (how voting, ballot wording, district maps or a government office works), show a concrete before-and-after example.'
       : 'Please explain it neutrally: what this office does, how the candidates differ on what it handles, their backgrounds and records, who backs each of them, and how close the race is likely to be.',
     'Suggest one or two good sources I can check, with a sentence on what each says. Then ask me where I\'m leaning, and don\'t tell me how to vote.',
   ]

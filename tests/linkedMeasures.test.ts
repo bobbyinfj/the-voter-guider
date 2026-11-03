@@ -22,3 +22,12 @@ test('a measure sees the others in its group, not itself', () => {
   assert.deepEqual(linkedWith('ca26-m-prop-40')[0].others.map((m) => m.id), ['ca26-m-prop-41', 'ca26-m-prop-42'])
   assert.deepEqual(linkedWith('co26-m-amendment-81'), [])
 })
+
+test('what a No on one linked measure means is short and names that measure', () => {
+  for (const g of linkedGroups())
+    for (const m of g.measures)
+      if (m.ifNo) {
+        assert.ok(m.ifNo.startsWith(`With your No on ${m.label.replace(/^(Amendment|Proposition|Prop) /, '')}`), `${m.id}: ${m.ifNo}`)
+        assert.ok(m.ifNo.length <= 140, `${m.id}: keep it to one short sentence`)
+      }
+})

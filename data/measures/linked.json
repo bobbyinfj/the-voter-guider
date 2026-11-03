@@ -1,10 +1,18 @@
 {
- "about": "Measures on the same ballot whose outcomes depend on each other, per the official analysis. note is our plain summary of that analysis (a Voter Guider summary); source is the page it summarizes. Read through lib/linkedMeasures.ts.",
+ "about": "Measures on the same ballot whose outcomes depend on each other, per the official analysis. note is our plain summary of that analysis (a Voter Guider summary); source is the page it summarizes. Read through lib/linkedMeasures.ts. A measure's ifNo is shown on the other measures in its group when the voter has picked No on it.",
  "groups": [
   {
    "measures": [
-    { "id": "co26-m-amendment-87", "label": "Amendment 87" },
-    { "id": "co26-m-proposition-136", "label": "Proposition 136" }
+    {
+     "id": "co26-m-amendment-87",
+     "label": "Amendment 87",
+     "ifNo": "With your No on 87, 136 works as a backstop: it matters only if 87 passes anyway."
+    },
+    {
+     "id": "co26-m-proposition-136",
+     "label": "Proposition 136",
+     "ifNo": "With your No on 136, 87 would stand on its own if it passes."
+    }
    ],
    "note": "If both pass, 87's rates above $500,000 would break 136's 4.4% cap. Usually the measure with more Yes votes wins a conflict, but the Blue Book says the outcome here is unclear and the legislature or a court would decide.",
    "source": {
@@ -15,8 +23,16 @@
   },
   {
    "measures": [
-    { "id": "co26-m-proposition-nn", "label": "Proposition NN" },
-    { "id": "co26-m-proposition-137", "label": "Proposition 137" }
+    {
+     "id": "co26-m-proposition-nn",
+     "label": "Proposition NN",
+     "ifNo": "With your No on NN, this matters only if NN passes anyway."
+    },
+    {
+     "id": "co26-m-proposition-137",
+     "label": "Proposition 137",
+     "ifNo": "With your No on 137, it can shrink NN's money only if 137 passes anyway."
+    }
    ],
    "note": "137 moves sporting-goods sales tax money outside the TABOR revenue limit, so if both pass, NN may keep less money than it would alone, or none.",
    "source": {
@@ -27,9 +43,19 @@
   },
   {
    "measures": [
-    { "id": "ca26-m-prop-40", "label": "Prop 40" },
-    { "id": "ca26-m-prop-41", "label": "Prop 41" },
-    { "id": "ca26-m-prop-42", "label": "Prop 42" }
+    {
+     "id": "ca26-m-prop-40",
+     "label": "Prop 40",
+     "ifNo": "With your No on 40, this conflict matters only if 40 passes anyway."
+    },
+    {
+     "id": "ca26-m-prop-41",
+     "label": "Prop 41"
+    },
+    {
+     "id": "ca26-m-prop-42",
+     "label": "Prop 42"
+    }
    ],
    "note": "41 and 42 could each block 40: if either gets more Yes votes than 40, courts could find it conflicts with 40 and stop 40 from becoming law, even if 40 passes.",
    "source": {

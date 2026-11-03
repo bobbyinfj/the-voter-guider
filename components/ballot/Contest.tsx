@@ -715,6 +715,7 @@ function Enhancements({
   onCandidateNote,
   onExpand,
   candidatesBeside = false,
+  choices,
 }: {
   item: BallotItem
   electionId: string
@@ -728,6 +729,8 @@ function Enhancements({
   onExpand?: () => void
   // Expanded view shows each candidate beside their oval, so not again here
   candidatesBeside?: boolean
+  // Every pick on the ballot, for notes that depend on another contest
+  choices?: Record<string, ChoiceValue>
 }) {
   const measure = isMeasure(item)
   const official = measure ? measureOfficial(item.metadata) : {}
@@ -768,7 +771,7 @@ function Enhancements({
               <MeasureExplainer official={{ ...official, sourceUrl: null }} />
             </>
           )}
-          <LinkedMeasures measureId={item.id} />
+          <LinkedMeasures measureId={item.id} picks={choices} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
           {raceExtrasOf(item.metadata)?.evaluation && <JudgeEvaluation evaluation={raceExtrasOf(item.metadata)!.evaluation!} />}
           <OfficialDocs docs={documentsOf(item.metadata)} label="From the county's official voter information" />
@@ -1022,6 +1025,7 @@ export default function Contest({
             onCandidateNote={onCandidateNote}
             onExpand={!wide && onExpand ? () => onExpand(contestDomId(first)) : undefined}
             candidatesBeside={wide}
+            choices={choices}
           />
         )
         return (

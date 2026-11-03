@@ -3,7 +3,8 @@ import data from '../data/measures/linked.json'
 // Measures on one ballot whose outcomes depend on each other (data/measures/linked.json): "decide
 // these together", with our plain summary of what the official analysis says and its source
 export interface LinkedGroup {
-  measures: { id: string; label: string }[]
+  // ifNo: shown on the other measures when the voter has picked No on this one
+  measures: { id: string; label: string; ifNo?: string }[]
   note: string
   source: { url: string; name: string; retrieved: string }
 }

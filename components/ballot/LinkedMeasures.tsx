@@ -1,9 +1,10 @@
 import { Link2 } from 'lucide-react'
 import { linkedWith } from '@/lib/linkedMeasures'
-import { contestDomId, type BallotItem } from './ballot'
+import { contestDomId, isPick, STATUS_WORDS, toStatus, type BallotItem, type ChoiceValue } from './ballot'
 
-// "Decide with Proposition 136": measures whose outcomes depend on each other (lib/linkedMeasures.ts)
-export default function LinkedMeasures({ measureId }: { measureId: string }) {
+// "Decide with Proposition 136": measures whose outcomes depend on each other (lib/linkedMeasures.ts),
+// with the voter's pick on the others and, after a No on one, what that means here
+export default function LinkedMeasures({ measureId, picks = {} }: { measureId: string; picks?: Record<string, ChoiceValue | undefined> }) {
   const links = linkedWith(measureId)
   if (!links.length) return null
   return (
@@ -25,6 +26,18 @@ export default function LinkedMeasures({ measureId }: { measureId: string }) {
             </span>
           </p>
           <p>{group.note}</p>
+          {others.map((m) => {
+            const pick = picks[m.id]
+            if (!pick || !isPick(pick.selection)) return null
+            const status = toStatus(pick.status)
+            return (
+              <p key={m.id} className="font-semibold">
+                Your pick on {m.label}: {pick.selection === 'YES' ? 'Yes' : 'No'}
+                {status !== 'decided' && ` (${STATUS_WORDS[status]})`}.{' '}
+                {pick.selection === 'NO' && m.ifNo && <span className="font-normal">{m.ifNo}</span>}
+              </p>
+            )
+          })}
           <p className="text-xs text-amber-900">
             Voter Guider summary of{' '}
             <a href={group.source.url} target="_blank" rel="noopener noreferrer" className="underline">
