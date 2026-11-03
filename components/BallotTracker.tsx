@@ -91,7 +91,7 @@ const placeKey = (electionId: string) => `voter-guider:place:${electionId}`
 // The toolbar's More menu, in order
 const MORE_ITEMS = [
   { key: 'step', label: 'One contest at a time', Icon: ListOrdered, title: undefined },
-  { key: 'review', label: 'Review my picks', Icon: Eye, title: undefined },
+  { key: 'review', label: 'My decisions', Icon: Eye, title: 'Every pick at a glance, with what each does and your notes on why' },
   { key: 'ai', label: 'Copy for an AI', Icon: ClipboardCopy, title: "Copies your picks, ?s and notes, with a request for help on the contests you're stuck on" },
   { key: 'text', label: 'Download as text', Icon: Download, title: undefined },
   { key: 'print', label: 'Print', Icon: Printer, title: undefined },
@@ -734,7 +734,13 @@ export default function BallotTracker({
 
         {mode === 'ballot' && (view === 'quick' || view === 'compare') && <GuideRatingsPanel badges={badges} />}
         {mode === 'review' ? (
-          <ReviewSheet sections={sections} choices={choices} readOnly={readOnly} onEdit={jumpTo} />
+          <ReviewSheet
+            sections={sections}
+            choices={choices}
+            readOnly={readOnly}
+            onEdit={jumpTo}
+            onNote={onChoiceChange && ((id, notes) => choices[id] && onChoiceChange(id, choices[id].selection, notes))}
+          />
         ) : mode === 'step' && step ? (
           <div id="step-top" className="space-y-3">
             <StepBar

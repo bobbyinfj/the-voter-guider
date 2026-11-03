@@ -327,8 +327,28 @@ function ContestIntro({ item }: { item: BallotItem }) {
   )
 }
 
+// "Note why?" under a pick with no notes yet; stays open while you type
+export function WhyNote({ itemId, notes, onNote }: { itemId: string; notes?: string; onNote: (itemId: string, notes: string) => void }) {
+  const [open, setOpen] = useState(false)
+  if (!open && notes) return null
+  return open ? (
+    <div className="mt-1 font-normal print:hidden">
+      <NotesField
+        initial={notes ?? ''}
+        label="Why this pick"
+        placeholder="Why this pick? A line for you, and anyone you share with"
+        onSave={(text) => onNote(itemId, text)}
+      />
+    </div>
+  ) : (
+    <button type="button" onClick={() => setOpen(true)} className="block text-xs font-normal text-sky-800 underline print:hidden">
+      Note why?
+    </button>
+  )
+}
+
 // Saves itself a moment after you stop typing, and when you leave the box
-function NotesField({
+export function NotesField({
   initial,
   onSave,
   label = 'Your notes on this contest',
@@ -1010,6 +1030,12 @@ export default function Contest({
       {run.map((item, i) => {
         const choice = choices[item.id]
         const pick = (selection: string) => stepPick(item.id, selection, choice, onChange, onClear)
+        // Quick view has no notes box, so a pick there offers one line for why
+        const whyNote = quick && !readOnly && choice && isPick(choice.selection) && (
+          <div className="px-2 pb-1.5">
+            <WhyNote itemId={item.id} notes={choice.notes} onNote={(id, notes) => onChange(id, choice.selection, notes)} />
+          </div>
+        )
         const status = !readOnly && onStatus && choice && isPick(choice.selection) && !choice.marks && (
           <StatusPill status={choice.status ?? 'decided'} onStatus={(value) => onStatus(item.id, value)} />
         )
@@ -1061,6 +1087,7 @@ export default function Contest({
                     <MeasureChoices item={item} choice={choice} readOnly={readOnly} onPick={pick} />
                     <EvaluationLine item={item} />
                     {status}
+                    {whyNote}
                   </div>
                 </BesideRow>
               ) : (
@@ -1089,6 +1116,7 @@ export default function Contest({
                     }}
                   />
                   {status}
+                  {whyNote}
                   {strip}
                 </>
               )

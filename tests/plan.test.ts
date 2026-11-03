@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { planFor, planRow, planSections } from '../lib/plan'
+import { impactLines, planFor, planRow, planSections } from '../lib/plan'
 import type { BallotItem } from '../components/ballot/ballot'
 
 // The planning list's rule (lib/plan.ts), on the Colorado bundle's real contests
@@ -51,4 +51,16 @@ test('planSections regroups the ballot under the three headings, leaving out emp
     ['2. A few minutes', ['co26-governor-race']],
     ['3. Quick calls', ['co26-larimer-sheriff-race']],
   ])
+})
+
+test('My decisions: a few lines under each contest on what it does', () => {
+  const m87 = impactLines(measure('co26-m-amendment-87'), { selection: 'NO', status: 'decided' })
+  assert.match(m87[0], /^If it wins: The constitution keeps requiring one flat income tax rate/)
+  assert.ok(m87.some((l) => l.startsWith('Affects everyone: Every income tax filer')))
+  assert.ok(m87.includes('Decide with Proposition 136'))
+  assert.ok(impactLines(measure('co26-m-amendment-84')).includes('Needs 55%'))
+  assert.ok(m87.length <= 4)
+  const sheriff = impactLines(race('co26-larimer-sheriff'))
+  assert.ok(sheriff.some((l) => /won’t change who wins/.test(l)))
+  assert.ok(!impactLines(race('co26-larimer-commissioner-1')).some((l) => l.startsWith('Local race')))
 })

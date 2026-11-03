@@ -1,4 +1,6 @@
-import { isMeasure, levelOf, quickFacts, type BallotItem, type BallotSection } from '@/components/ballot/ballot'
+import { isMeasure, levelOf, quickFacts, type BallotItem, type BallotSection, type ChoiceValue } from '@/components/ballot/ballot'
+import { glossaryForItem } from './glossary'
+import { ifPickWins } from './measureOutcomes'
 import { stakesOf } from '@/components/ballot/stakes'
 import type { Stakes } from './stakes'
 import { linkedWith } from './linkedMeasures'
@@ -93,4 +95,28 @@ export function planSections(sections: BallotSection[], badges?: Record<string, 
       const { title, about } = TIERS.find((t) => t.tier === tier)!
       return { key: `plan-${tier}`, label: title, subsection: about, items: rows.map((r) => r.item) }
     })
+}
+
+// A period after a lone capital ("U.S.") doesn't end the sentence
+const firstSentence = (text: string) => text.match(/^.+?(?<!\b[A-Z])[.!?](?=\s|$)/)?.[0] ?? text
+
+// The few lines under a contest on "My decisions" (the Review sheet) and in the text download:
+// for a measure, what your pick does if it wins, who it affects, the vote it needs and what it
+// depends on; for a race, what the job is and, with one candidate, that the vote can't change who
+// wins. Each line is our summary or an official fact, sourced where it's first shown.
+export function impactLines(item: BallotItem, choice?: ChoiceValue): string[] {
+  const row = planRow(item)
+  if (isMeasure(item)) {
+    const wins = ifPickWins(item.id, choice?.selection)
+    return [
+      ...(wins ? [`If it wins: ${wins}`] : []),
+      ...(row.affects ? [`${row.affects.who === 'everyone' ? 'Affects everyone' : 'Affects some people'}: ${row.affects.text}`] : []),
+      ...row.reasons,
+    ].slice(0, 4)
+  }
+  const office = glossaryForItem(item)
+  return [
+    ...(office && !office.measures?.length ? [firstSentence(office.plain)] : []),
+    ...row.reasons.filter((r) => !r.startsWith('Local race')),
+  ].slice(0, 4)
 }

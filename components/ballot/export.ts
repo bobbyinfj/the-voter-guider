@@ -13,6 +13,7 @@ import {
   type ChoiceValue,
 } from './ballot'
 import { ifPickWins, outcomeOf } from '@/lib/measureOutcomes'
+import { impactLines } from '@/lib/plan'
 import { linkedWith } from '@/lib/linkedMeasures'
 
 // Your ballot as plain text: the Text download, and "Copy for an AI", which puts the contests you
@@ -44,8 +45,8 @@ export function guideText({ guideTitle, electionTitle, date, sections, choices }
     for (const ballot of section.items) {
       const choice = choices[ballot.id]
       lines.push(`  ${contestLabel(ballot)}: ${choice ? pickLabel(choice, ballot) : '(no choice)'}`)
-      const wins = ifPickWins(ballot.id, choice?.selection)
-      if (wins) lines.push(`    If it wins: ${wins}`)
+      // What it does (if your pick wins, who it affects, the vote needed), as on My decisions
+      lines.push(...impactLines(ballot, choice).map((l) => `    - ${l}`))
       lines.push(...noteLines(choice))
     }
     lines.push('')
