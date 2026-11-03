@@ -1,5 +1,6 @@
 import { jobAnswersFor, JOB_ANSWERS_SOURCE } from '@/lib/jobAnswers'
-import { choiceLabel, layoutOf, type BallotItem } from './ballot'
+import { choiceLabel, contestLabel, layoutOf, type BallotItem } from './ballot'
+import { askAboutQuoteUrl } from '@/lib/askContest'
 
 // Above a down-ballot race's candidates (Quick and Expanded): the job's questions, each answered with
 // one sentence from each candidate's own statement, or "Not addressed in their statement" (PRD S-2)
@@ -25,7 +26,18 @@ export default function JobAnswers({ item }: { item: BallotItem }) {
                   <p key={c.id} className="text-xs leading-snug">
                     <span className="font-semibold">{choiceLabel(c.name, item)}:</span>{' '}
                     {answer ? (
-                      <span className="text-sky-950">“{answer}”</span>
+                      <>
+                        <span className="text-sky-950">“{answer}”</span>{' '}
+                        <a
+                          href={askAboutQuoteUrl({ who: c.name, contest: contestLabel(item), quote: answer, source: JOB_ANSWERS_SOURCE.url })}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Opens Claude with this quote: Claude's answer, not ours"
+                          className="text-gray-500 underline"
+                        >
+                          ask Claude ↗
+                        </a>
+                      </>
                     ) : (
                       <span className="italic text-gray-500">{row.noStatement ? 'No statement in the state voter guide' : 'Not addressed in their statement'}</span>
                     )}

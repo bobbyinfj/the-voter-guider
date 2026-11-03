@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { askAboutContestUrl } from '../lib/askContest'
+import { askAboutContestUrl, askAboutQuoteUrl } from '../lib/askContest'
 
 const promptOf = (url: string) => decodeURIComponent(new URL(url).searchParams.get('q')!)
 
@@ -21,4 +21,10 @@ test('a race asks about the office and candidates; long ballot text is cut short
   assert.ok(!race.includes('The ballot says'))
   const long = promptOf(askAboutContestUrl({ contest: '1A', text: 'X'.repeat(5000), choices: [], measure: true }))
   assert.ok(long.length < 2000)
+})
+
+test('Ask Claude about a quote carries the quote, who said it and its source', () => {
+  const prompt = promptOf(askAboutQuoteUrl({ who: 'Kenneth Forsythe', contest: 'County Clerk and Recorder', quote: 'national influence on election data', source: 'https://example.test/q' }))
+  assert.ok(prompt.startsWith('Kenneth Forsythe, a candidate for County Clerk and Recorder, said: "national influence on election data" (source: https://example.test/q).'))
+  assert.ok(prompt.includes("don't tell me how to vote"))
 })

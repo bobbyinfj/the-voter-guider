@@ -32,3 +32,16 @@ export function askAboutContestUrl({
     .join(' ')
   return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
 }
+
+// "Ask Claude" beside a candidate's own words: what a phrase means and what it would look like in
+// the job ("What did he mean by 'national influence on election data'?"), with the quote and its
+// source carried in the prompt. Claude's answer, not ours.
+export function askAboutQuoteUrl({ who, contest, quote, source }: { who: string; contest?: string; quote: string; source?: string | null }): string {
+  const printed = quote.length > MAX_TEXT ? `${quote.slice(0, MAX_TEXT)}…` : quote
+  const prompt = [
+    `${who}${contest ? `, a candidate for ${contest},` : ''} said: "${printed}"${source ? ` (source: ${source})` : ''}.`,
+    'What does this mean in plain terms, what would it look like in practice in this job, and what context or counterpoints should I know?',
+    "Point me to sources I can check, and don't tell me how to vote.",
+  ].join(' ')
+  return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
+}

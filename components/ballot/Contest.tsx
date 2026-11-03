@@ -822,7 +822,7 @@ function Enhancements({
             ))}
           </ul>
           )}
-          <RacePositions people={people} />
+          <RacePositions people={people} contest={contestLabel(item)} />
           {raceExtrasOf(item.metadata) && (
             // Beside the candidates, debates are already shown above them
             <RaceExtras extras={candidatesBeside ? { ...raceExtrasOf(item.metadata)!, videos: [] } : raceExtrasOf(item.metadata)!} compact />
