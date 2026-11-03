@@ -8,6 +8,8 @@
 #     (CO Blue Book, CA Legislative Analyst). Shown as a Voter Guider summary with that source.
 #   - Same shape on both sides: what changes, or what stays, concretely. Numbers from the official
 #     text only. No adjectives either campaign would pick. Don't say who supports what.
+#   - Keep the qualifiers that change what a number means: a tax that raises "$X annually and any
+#     additional amount thereafter" grows, so never write "up to $X a year" (a test checks).
 #   - Judicial retention questions use one template per state, from the sourced facts in
 #     data/glossary/offices.json (co-judge-retention, ca-justice-retention).
 #   - The build fails if a measure in any bundle has no entry, or an entry has no measure.
@@ -78,11 +80,11 @@ WRITTEN = {
         'That sales tax money stays in the general budget under the revenue limit, spent as the legislature decides or refunded to taxpayers.',
     ),
     'co26-m-larimer-1a': (
-        'Larimer County adds a 0.3% sales tax (30 cents per $100; groceries, gas, diapers and prescriptions exempt) with no end date, up to $34.5 million a year from 2027, for wildfire and watershed protection, roads, parks, public safety and other county needs.',
+        'Larimer County adds a 0.3% sales tax (30 cents per $100; groceries, gas, diapers and prescriptions exempt) with no end date, raising about $34.5 million in its first year (2027) and more as sales grow, for wildfire and watershed protection, roads, parks, public safety and other county needs.',
         'No new county sales tax.',
     ),
     'co26-m-frprd-7a': (
-        'The rail district adds a 0.333% sales tax (about 33 cents per $100) raising $295 million a year, and borrows $580 million, to build and run passenger rail from Pueblo to Fort Collins.',
+        'The rail district adds a 0.333% sales tax (about 33 cents per $100) with no end date, raising $295 million in its first year and more as sales grow, and borrows $580 million ($785 million to repay), to build and run passenger rail from Pueblo to Fort Collins.',
         'No rail district sales tax or borrowing.',
     ),
     # Washington (ballot question; the state's explanatory statement is in the bundle's description)

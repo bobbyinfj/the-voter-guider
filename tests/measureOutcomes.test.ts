@@ -31,3 +31,16 @@ test('a pick gets its own side, anything else gets nothing', () => {
   assert.equal(ifPickWins('co26-m-amendment-87'), undefined)
   assert.equal(ifPickWins('no-such-measure', 'YES'), undefined)
 })
+
+// Simplifying sheds qualifiers: "$34.5 million annually … and any additional amount generated each
+// year thereafter" is not "up to $34.5 million a year". A summary of a tax that grows must say so.
+test('a tax that grows after its first year is never summarized as capped', () => {
+  for (const f of readdirSync('data/elections').filter((f) => f.endsWith('.json'))) {
+    for (const m of JSON.parse(readFileSync(`data/elections/${f}`, 'utf8')).measures as { id: string; ballot?: { question?: string } }[]) {
+      if (!/thereafter|any additional amount|whatever amounts/i.test(m.ballot?.question ?? '')) continue
+      const yes = outcomeOf(m.id)!.yes
+      assert.match(yes, /more as|grow|after (that|the first year)/i, `${m.id}: the ballot says the amount grows; the Yes summary must too`)
+      assert.doesNotMatch(yes, /up to \$[\d.]+ (million|billion) a year/i, `${m.id}: "up to … a year" reads as a cap`)
+    }
+  }
+})
