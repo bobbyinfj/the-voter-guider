@@ -14,6 +14,9 @@ permissions:
 
 jobs:
   dependency-audit:
+    # Never run a stranger's fork PR on the self-hosted Mac (bobbyinfj/local-runners):
+    # only pushes, schedules and PRs from this repo's own branches, which only the owner can push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: Dependency audit (advisory)
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
@@ -29,6 +32,9 @@ jobs:
         run: npm audit --audit-level=high
 
   secret-scan:
+    # Never run a stranger's fork PR on the self-hosted Mac (bobbyinfj/local-runners):
+    # only pushes, schedules and PRs from this repo's own branches, which only the owner can push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: Secret scan (advisory)
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
