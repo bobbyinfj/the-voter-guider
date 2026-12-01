@@ -88,6 +88,7 @@ export default function VideoFacade({
               src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
               alt=""
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="h-full w-full object-cover opacity-90 group-hover:opacity-100"
             />
             <span className="absolute inset-0 flex items-center justify-center">
