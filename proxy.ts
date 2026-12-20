@@ -22,6 +22,19 @@ export function proxy(request: NextRequest) {
   return response
 }
 
+// Only the routes that read or write the session: the API, the election page and its quiz,
+// guides and sign-in. Public pages (home, issues, candidates, office pages, glossary, ...) are
+// cached and never read the cookie, so running the proxy on them (and on every crawler hit,
+// video or robots.txt) was a function call per request for nothing. A visitor who lands on one
+// gets the cookie on their first API call or election page, before any guide exists, so a
+// race there can't lose a guide. A route that starts reading the session belongs here.
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|svg|ico|webp)$).*)'],
+  matcher: [
+    '/api/:path*',
+    '/elections/:electionId',
+    '/elections/:electionId/quiz/:path*',
+    '/guide/:path*',
+    '/guides',
+    '/signin/:path*',
+  ],
 }
