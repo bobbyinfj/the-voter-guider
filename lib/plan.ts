@@ -1,6 +1,7 @@
 import { isMeasure, levelOf, quickFacts, type BallotItem, type BallotSection, type ChoiceValue } from '@/components/ballot/ballot'
 import { glossaryForItem } from './glossary'
 import { ifPickWins } from './measureOutcomes'
+import { durationOf } from './duration'
 import { stakesOf } from '@/components/ballot/stakes'
 import type { Stakes } from './stakes'
 import { linkedWith } from './linkedMeasures'
@@ -111,6 +112,7 @@ export function impactLines(item: BallotItem, choice?: ChoiceValue): string[] {
     return [
       ...(wins ? [`If it wins: ${wins}`] : []),
       ...(row.affects ? [`${row.affects.who === 'everyone' ? 'Affects everyone' : 'Affects some people'}: ${row.affects.text}`] : []),
+      ...(durationOf(item.id) ? [`How long: ${durationOf(item.id)!.label}`] : []),
       ...row.reasons,
     ].slice(0, 4)
   }

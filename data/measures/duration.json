@@ -1,0 +1,16 @@
+{
+ "about": "How long a measure that raises or keeps money lasts, from its ballot text (read through lib/duration.ts). quote: the ballot's own words for it. No quote means the ballot text sets no end date, which a test checks.",
+ "measures": {
+  "co26-m-amendment-87": { "label": "No end date" },
+  "co26-m-proposition-nn": { "label": "No end date; school increases for 10 years", "quote": "for the next ten years" },
+  "co26-m-proposition-137": { "label": "No end date" },
+  "co26-m-larimer-1a": { "label": "No end date" },
+  "co26-m-frprd-7a": { "label": "No end date" },
+  "ca26-m-prop-1": { "label": "Repaid over about 25 years", "quote": "for about 25 years to repay the housing bond" },
+  "ca26-m-prop-3": { "label": "Permanent", "quote": "Makes permanent existing voter-approved tax rates" },
+  "ca26-m-prop-38": { "label": "Repaid over about 20 years", "quote": "for about 20 years to repay the research bond" },
+  "ca26-m-prop-40": { "label": "One-time", "quote": "IMPOSES ONE-TIME TAX" },
+  "ca26-m-mp-aaa": { "label": "Until voters end it", "quote": "until ended by voters" },
+  "wa26-m-seattle-prop-1": { "label": "Up to 10 years", "quote": "for up to ten years" }
+ }
+}

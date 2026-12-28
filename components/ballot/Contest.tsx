@@ -61,6 +61,7 @@ import { outcomeOf } from '@/lib/measureOutcomes'
 import LinkedMeasures from './LinkedMeasures'
 import { askAboutContestUrl } from '@/lib/askContest'
 import { AffectsLine, DistrictAsk, PlanReason } from './PlanNotes'
+import { durationNote, durationOf } from '@/lib/duration'
 import { BadgePill, CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -968,7 +969,7 @@ export default function Contest({
             {glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
             {/* Not printed on the ballot: a measure's vote threshold when it isn't a majority */}
             {isMeasure(first) &&
-              quickFacts(first).map((fact) => (
+              [...quickFacts(first), ...(durationOf(first.id) ? [{ label: durationOf(first.id)!.label, title: durationNote(durationOf(first.id)!) }] : [])].map((fact) => (
                 <span key={fact.label} title={fact.title} className="ml-1 whitespace-nowrap rounded bg-sky-100 px-1 align-middle text-xs font-normal text-sky-900 print:hidden">
                   {fact.label}
                 </span>
