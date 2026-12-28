@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <MolesesAvatar size={56} className="border border-gray-200" />
         <h1 className="text-2xl font-bold">Privacy</h1>
       </div>
-      <p className="text-sm text-gray-600">Last updated: October 30, 2026</p>
+      <p className="text-sm text-gray-600">Last updated: December 1, 2026</p>
       <p>
         The Voter Guider helps you work through your ballot. Your picks are your business: we don&apos;t sell your
         information, and we don&apos;t run advertising or analytics trackers on this site.
@@ -55,8 +55,10 @@ export default function PrivacyPage() {
         <li>Vercel hosts the site and Neon hosts the database. Hosts keep routine server logs, which can include IP addresses.</li>
         <li>Our email provider delivers sign-in links.</li>
         <li>
-          YouTube plays a video only after you click it, using its privacy-enhanced mode. From then on, YouTube&apos;s
-          own privacy policy applies to that video.
+          Video previews show a still image that your browser loads from YouTube&apos;s image server (i.ytimg.com)
+          when the preview scrolls into view, before you click, so YouTube can see your IP address. We don&apos;t tell
+          it which page you&apos;re on. The video itself plays only after you click it, using YouTube&apos;s
+          privacy-enhanced mode. From then on, YouTube&apos;s own privacy policy applies to that video.
         </li>
         <li>
           If you use &quot;Ask Claude about it&quot; or copy your ballot for an AI, what you send goes to that service

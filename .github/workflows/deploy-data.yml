@@ -46,7 +46,7 @@ permissions:
 jobs:
   deploy:
     name: Back up, migrate, seed
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     env:
       DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
     steps:

@@ -4,9 +4,11 @@ import { Calendar, FileText, MapPin, ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatElectionDate } from "@/lib/format";
 import { cityLabel, cityPagesOf, matchesSelection } from "@/lib/districts";
+import PastBallotDemo from "@/components/home/PastBallotDemo";
 
-// Always read the current list of curated elections
-export const dynamic = "force-dynamic";
+// Cached and refreshed at most hourly (ISR): the list only changes when a data merge re-seeds the
+// database or an election date passes, and a cache hit doesn't wake Neon's compute.
+export const revalidate = 3600;
 
 export default async function HomePage() {
   // Only elections that haven't happened yet, whatever their stored status says
@@ -65,10 +67,12 @@ export default async function HomePage() {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <h3 className="text-2xl font-semibold mb-6 text-gray-800">Upcoming Elections</h3>
           {cards.length === 0 ? (
-            <p className="text-gray-500 italic">No upcoming elections are loaded yet.</p>
+            // Between elections: a short clip of the last real ballot in use (goes away once one is loaded)
+            <PastBallotDemo />
           ) : (
+            <>
+            <h3 className="text-2xl font-semibold mb-6 text-gray-800">Upcoming Elections</h3>
             <div className="grid gap-4 md:grid-cols-2">
               {cards.map((card) => (
                 <div
@@ -98,6 +102,7 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
+            </>
           )}
         </div>
       </main>
