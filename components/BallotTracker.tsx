@@ -10,6 +10,7 @@ import {
   ArrowRight,
   CircleHelp,
   ClipboardCopy,
+  ClipboardPaste,
   Download,
   ExternalLink,
   Eye,
@@ -26,9 +27,11 @@ import { type Density } from '@/components/ballot/Contest'
 import BallotSheet from '@/components/ballot/BallotSheet'
 import BallotNav from '@/components/ballot/BallotNav'
 import ReviewSheet from '@/components/ballot/ReviewSheet'
+import ImportPicks from '@/components/ballot/ImportPicks'
 import CompareSheet from '@/components/compare/CompareSheet'
 import GuideRatingsPanel from '@/components/ballot/GuideRatings'
-import { byStakes, stakesOf } from '@/components/ballot/stakes'
+import { stakesOf } from '@/components/ballot/stakes'
+import { planSections } from '@/lib/plan'
 import type { QuizOnBallot } from '@/lib/quiz/ballot'
 import type { BadgeMap } from '@/lib/scorecard'
 import { NotABallotStamp, PrintWatermark } from '@/components/Moleses'
@@ -79,7 +82,7 @@ interface BallotTrackerProps {
 }
 
 // 'step': one contest at a time, in ballot order, with everything we know about it open
-type Mode = 'ballot' | 'step' | 'review'
+type Mode = 'ballot' | 'step' | 'review' | 'import'
 // Remembered for this browser tab only: every visit starts on Expanded
 const DENSITY_KEY = 'voter-guider:view'
 const ROOM_KEY = 'voter-guider:more-room'
@@ -90,8 +93,9 @@ const placeKey = (electionId: string) => `voter-guider:place:${electionId}`
 // The toolbar's More menu, in order
 const MORE_ITEMS = [
   { key: 'step', label: 'One contest at a time', Icon: ListOrdered, title: undefined },
-  { key: 'review', label: 'Review my picks', Icon: Eye, title: undefined },
+  { key: 'review', label: 'My decisions', Icon: Eye, title: 'Every pick at a glance, with what each does and your notes on why' },
   { key: 'ai', label: 'Copy for an AI', Icon: ClipboardCopy, title: "Copies your picks, ?s and notes, with a request for help on the contests you're stuck on" },
+  { key: 'import', label: 'Paste picks from an AI', Icon: ClipboardPaste, title: 'Bring the picks from an AI chat back onto your ballot, checking each one first' },
   { key: 'text', label: 'Download as text', Icon: Download, title: undefined },
   { key: 'print', label: 'Print', Icon: Printer, title: undefined },
   { key: 'room', label: 'More room (hide the outline)', Icon: Maximize2, title: 'Hide the outline and shrink this toolbar' },
@@ -177,10 +181,11 @@ export default function BallotTracker({
     if (el) scrollToElement(el, 'auto')
   }
   const printedSections = useMemo(() => groupSections(ballots), [ballots])
-  // Ballot order unless the reader asks for measures by importance, which only Expanded shows
+  // Ballot order unless the reader asks for priority groups (lib/plan.ts: worth a closer look, a few
+  // minutes, quick calls; ballot order inside each), which Quick and Expanded view show
   const sortedByImportance = (view === 'expanded' || view === 'quick') && byImportance
   const sections = useMemo(
-    () => (sortedByImportance ? byStakes(printedSections, badges) : printedSections),
+    () => (sortedByImportance ? planSections(printedSections, badges) : printedSections),
     [printedSections, sortedByImportance, badges],
   )
   const hasGradedMeasures = useMemo(() => ballots.some((b) => stakesOf(b)), [ballots])
@@ -406,7 +411,7 @@ export default function BallotTracker({
   const showSidebar = !moreRoom && (((view === 'expanded' || view === 'quick') && mode === 'ballot') || mode === 'step')
   const toGo = ballots.length - answered
   // Ballot, One at a time or Review. One at a time starts where you are on the ballot, not back at the first contest.
-  const chooseMode = (value: 'ballot' | 'step' | 'review') => {
+  const chooseMode = (value: Mode) => {
     if (value === 'step') return goStep(mode === 'step' ? stepIndex : activeId ? stepOf(activeId) : firstUndecidedStep(steps.length - 1))
     setMode(value)
     const top = document.getElementById('ballot-top')
@@ -563,8 +568,8 @@ export default function BallotTracker({
               </button>
               {showMore && (
                 <div role="menu" className="absolute right-0 top-full z-30 mt-1 w-60 rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-lg">
-                  {MORE_ITEMS.map(({ key, label, Icon, title }) => {
-                    const on = (key === 'step' && mode === 'step') || (key === 'review' && mode === 'review')
+                  {MORE_ITEMS.filter(({ key }) => key !== 'import' || (!readOnly && onChoiceChange)).map(({ key, label, Icon, title }) => {
+                    const on = (key === 'step' && mode === 'step') || (key === 'review' && mode === 'review') || (key === 'import' && mode === 'import')
                     return (
                     <button
                       key={key}
@@ -573,7 +578,7 @@ export default function BallotTracker({
                       title={title}
                       onClick={() => {
                         setShowMore(false)
-                        if (key === 'step' || key === 'review') chooseMode(key)
+                        if (key === 'step' || key === 'review' || key === 'import') chooseMode(key)
                         else if (key === 'ai') handleCopyForAi()
                         else if (key === 'text') handleExport()
                         else if (key === 'print') window.print()
@@ -597,7 +602,8 @@ export default function BallotTracker({
                   <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
                     Claude ↗
                   </a>{' '}
-                  or another AI. Its answers come from the AI, not the Voter Guider; check its sources.
+                  or another AI. Its answers come from the AI, not the Voter Guider; check its sources. When you&apos;re done,
+                  bring your picks back with More → Paste picks from an AI.
                 </>
               ) : (
                 <>Your browser didn&apos;t allow copying. Use Text to download it instead.</>
@@ -701,7 +707,11 @@ export default function BallotTracker({
             <div className={`border-t border-gray-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 print:bg-white ${sortedByImportance ? '' : 'print:hidden'}`}>
               {sortedByImportance ? (
                 <>
-                  Measures are sorted by importance here, not in ballot order.{' '}
+                  Grouped by where your time matters most, by{' '}
+                  <a href="/how-we-score#priority" className="underline">
+                    a written rule
+                  </a>{' '}
+                  that never looks at topic or side; ballot order inside each group.{' '}
                   <button type="button" onClick={() => setByImportance(false)} className="font-semibold underline print:hidden">
                     Back to ballot order
                   </button>
@@ -713,13 +723,13 @@ export default function BallotTracker({
                     type="button"
                     onClick={() => {
                       setByImportance(true)
-                      if (view === 'basic') chooseDensity('expanded')
+                      if (view === 'basic') chooseDensity('quick')
                     }}
                     className="font-semibold underline"
                   >
-                    Sort measures by importance
+                    Group the ballot by priority
                   </button>{' '}
-                  to see the biggest ones first.
+                  to see what&apos;s worth a closer look, what takes a few minutes, and what&apos;s a quick call.
                 </>
               )}
             </div>
@@ -727,8 +737,16 @@ export default function BallotTracker({
         </div>
 
         {mode === 'ballot' && (view === 'quick' || view === 'compare') && <GuideRatingsPanel badges={badges} />}
-        {mode === 'review' ? (
-          <ReviewSheet sections={sections} choices={choices} readOnly={readOnly} onEdit={jumpTo} />
+        {mode === 'import' && onChoiceChange ? (
+          <ImportPicks items={ballots} choices={choices} onSave={onChoiceChange} onDone={() => setMode('review')} />
+        ) : mode === 'review' ? (
+          <ReviewSheet
+            sections={sections}
+            choices={choices}
+            readOnly={readOnly}
+            onEdit={jumpTo}
+            onNote={onChoiceChange && ((id, notes) => choices[id] && onChoiceChange(id, choices[id].selection, notes))}
+          />
         ) : mode === 'step' && step ? (
           <div id="step-top" className="space-y-3">
             <StepBar
@@ -744,6 +762,7 @@ export default function BallotTracker({
             <BallotSheet
               sections={[{ ...step.section, items: step.run, continued: false, noBar: false }]}
               electionId={election.id}
+              electionTitle={election.title}
               choices={choices}
               readOnly={readOnly}
               density="expanded"
@@ -788,6 +807,7 @@ export default function BallotTracker({
           <BallotSheet
             sections={visibleSections}
             electionId={election.id}
+            electionTitle={election.title}
             choices={choices}
             readOnly={readOnly}
             density={density}

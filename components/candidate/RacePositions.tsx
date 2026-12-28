@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { isHttpUrl, mentionsMoney } from '@/lib/profile'
+import { askAboutQuoteUrl } from '@/lib/askContest'
 import type { BallotCandidate } from '@/components/ballot/ballot'
 
 // Not an issue of its own: quotes from any topic here that talk about money
@@ -17,7 +18,7 @@ const quoteOf = (c: BallotCandidate, slug: string) =>
 // "Where they stand" for one race: every topic some candidate here has a sourced position on,
 // each in the source's own words. Nothing for a candidate who has no sourced position on it.
 // One chip per topic (topics everyone here speaks to first); the first one's quotes show from the start.
-export default function RacePositions({ people }: { people: BallotCandidate[] }) {
+export default function RacePositions({ people, contest }: { people: BallotCandidate[]; contest?: string }) {
   const [chosen, setChosen] = useState<string | null>(null)
   const topics = new Map<string, string>()
   for (const c of people) for (const s of c.stances ?? []) topics.set(s.issue.slug, s.issue.name)
@@ -55,6 +56,15 @@ export default function RacePositions({ people }: { people: BallotCandidate[] })
                 <span className="font-semibold">{c.name}:</span> “{source.quote}”{' '}
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-blue-700 underline">
                   {source.title ?? 'Source'} <ExternalLink className="h-2.5 w-2.5" />
+                </a>{' '}
+                <a
+                  href={askAboutQuoteUrl({ who: c.name, contest, quote: source.quote!, source: source.url })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Opens Claude with this quote: Claude's answer, not ours"
+                  className="text-gray-500 underline"
+                >
+                  ask Claude ↗
                 </a>
               </li>
             )

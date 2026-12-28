@@ -23,6 +23,7 @@ import {
   UNSURE,
   WRITE_IN,
   choiceLabel,
+  contestLabel,
   candidateDomId,
   contestDomId,
   openingSentence,
@@ -33,6 +34,7 @@ import {
   layoutOf,
   markOf,
   optionList,
+  quickFacts,
   stepMark,
   barRatingTie,
   isRatedJudgeRace,
@@ -54,6 +56,12 @@ import { useGuideRatings } from './GuideRatings'
 import { rankBadges } from '@/lib/guideRatings'
 import { taxRatesFor } from '@/lib/taxRates'
 import TaxRates from './TaxRates'
+import MeasureOutcomes from './MeasureOutcomes'
+import { outcomeOf } from '@/lib/measureOutcomes'
+import LinkedMeasures from './LinkedMeasures'
+import { askAboutContestUrl } from '@/lib/askContest'
+import { AffectsLine, DistrictAsk, PlanReason } from './PlanNotes'
+import { durationNote, durationOf } from '@/lib/duration'
 import { BadgePill, CandidateScorecard, MeasureBadges, RaceVideos, sharedVideos } from './Scorecard'
 import type { BadgeMap } from '@/lib/scorecard'
 
@@ -64,6 +72,8 @@ interface ContestProps {
   // One contest, or several questions printed under one heading (judicial retention)
   run: BallotItem[]
   electionId: string
+  // For the "Ask Claude about this contest" prompt
+  electionTitle?: string
   choices: Record<string, ChoiceValue>
   readOnly: boolean
   density: Density
@@ -244,7 +254,8 @@ function BesideRow({
 
 // Expanded view, above the candidates: what the job is, beside any debate with everyone in it.
 // Retention questions repeat a heading per division, so they keep just the heading's popover.
-const firstSentence = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text
+// A period after a lone capital ("U.S.") doesn't end the sentence
+const firstSentence = (text: string) => text.match(/^.+?(?<!\b[A-Z])[.!?](?=\s|$)/)?.[0] ?? text
 
 // Quick view, above the choices: the job in one sentence, and the way into everything else
 function QuickIntro({ item, onExpand }: { item: BallotItem; onExpand?: () => void }) {
@@ -263,14 +274,22 @@ function QuickIntro({ item, onExpand }: { item: BallotItem; onExpand?: () => voi
   )
 }
 
-// Quick view, beside a measure: what each vote does, its stakes and the official money note
-function QuickMeasure({ item, stakes }: { item: BallotItem; stakes: Stakes | null }) {
+// Quick view, beside a measure: what each vote does (our plain summary, official wording a click
+// away), its stakes and the official money note
+function QuickMeasure({ item, stakes, selection }: { item: BallotItem; stakes: Stakes | null; selection?: string }) {
   const official = measureOfficial(item.metadata)
   const source = official.sourceUrl ?? layoutOf(item)?.contestSource
+  const summary = item.type !== 'retention' ? outcomeOf(item.id) : undefined
   return (
     <>
       {stakes && <StakesLine stakes={stakes} source={source} brief />}
-      {(official.yesMeans || official.noMeans || official.fiscalImpact) && (
+      {summary ? (
+        <div className="space-y-0.5 px-2 pt-1 font-sans text-sm leading-snug">
+          <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+          <AffectsLine item={item} />
+          {official.fiscalImpact && <p><span className="font-semibold">Cost and funding:</span> {official.fiscalImpact}</p>}
+        </div>
+      ) : (official.yesMeans || official.noMeans || official.fiscalImpact) && (
         <div className="space-y-0.5 px-2 pt-1 font-sans text-sm leading-snug">
           {official.yesMeans && <p><span className="font-semibold">Yes:</span> {official.yesMeans}</p>}
           {official.noMeans && <p><span className="font-semibold">No:</span> {official.noMeans}</p>}
@@ -309,8 +328,28 @@ function ContestIntro({ item }: { item: BallotItem }) {
   )
 }
 
+// "Note why?" under a pick with no notes yet; stays open while you type
+export function WhyNote({ itemId, notes, onNote }: { itemId: string; notes?: string; onNote: (itemId: string, notes: string) => void }) {
+  const [open, setOpen] = useState(false)
+  if (!open && notes) return null
+  return open ? (
+    <div className="mt-1 font-normal print:hidden">
+      <NotesField
+        initial={notes ?? ''}
+        label="Why this pick"
+        placeholder="Why this pick? A line for you, and anyone you share with"
+        onSave={(text) => onNote(itemId, text)}
+      />
+    </div>
+  ) : (
+    <button type="button" onClick={() => setOpen(true)} className="block text-xs font-normal text-sky-800 underline print:hidden">
+      Note why?
+    </button>
+  )
+}
+
 // Saves itself a moment after you stop typing, and when you leave the box
-function NotesField({
+export function NotesField({
   initial,
   onSave,
   label = 'Your notes on this contest',
@@ -691,6 +730,7 @@ function StatusPill({ status, onStatus }: { status: ChoiceStatus; onStatus: (sta
 function Enhancements({
   item,
   electionId,
+  electionTitle,
   choice,
   readOnly,
   open,
@@ -699,9 +739,11 @@ function Enhancements({
   onCandidateNote,
   onExpand,
   candidatesBeside = false,
+  choices,
 }: {
   item: BallotItem
   electionId: string
+  electionTitle?: string
   choice?: ChoiceValue
   readOnly: boolean
   open: boolean
@@ -711,9 +753,12 @@ function Enhancements({
   onExpand?: () => void
   // Expanded view shows each candidate beside their oval, so not again here
   candidatesBeside?: boolean
+  // Every pick on the ballot, for notes that depend on another contest
+  choices?: Record<string, ChoiceValue>
 }) {
   const measure = isMeasure(item)
   const official = measure ? measureOfficial(item.metadata) : {}
+  const summary = measure && item.type !== 'retention' ? outcomeOf(item.id) : undefined
   const source = official.sourceUrl ?? layoutOf(item)?.contestSource ?? layoutOf(item)?.source
   const selection = choice?.selection
   const people = item.office?.candidates ?? []
@@ -740,8 +785,20 @@ function Enhancements({
       )}
       {measure ? (
         <>
-          {item.description && <p>{item.description}</p>}
-          <MeasureExplainer official={{ ...official, sourceUrl: null }} />
+          {/* Our Yes/No summary, with the official wording in its popover instead of beside it. Retention
+              questions all read alike; theirs is in the Review sheet and exports */}
+          {summary ? (
+            <>
+              <MeasureOutcomes outcome={summary} selection={selection} official={official} question={layoutOf(item)?.question} />
+              <AffectsLine item={item} />
+            </>
+          ) : (
+            <>
+              {item.description && <p>{item.description}</p>}
+              <MeasureExplainer official={{ ...official, sourceUrl: null }} />
+            </>
+          )}
+          <LinkedMeasures measureId={item.id} picks={choices} />
           {taxRatesFor(item.id) && <TaxRates rates={taxRatesFor(item.id)!} measureLabel={item.number ?? 'this measure'} />}
           {raceExtrasOf(item.metadata)?.evaluation && <JudgeEvaluation evaluation={raceExtrasOf(item.metadata)!.evaluation!} />}
           <OfficialDocs docs={documentsOf(item.metadata)} label="From the county's official voter information" />
@@ -766,7 +823,7 @@ function Enhancements({
             ))}
           </ul>
           )}
-          <RacePositions people={people} />
+          <RacePositions people={people} contest={contestLabel(item)} />
           {raceExtrasOf(item.metadata) && (
             // Beside the candidates, debates are already shown above them
             <RaceExtras extras={candidatesBeside ? { ...raceExtrasOf(item.metadata)!, videos: [] } : raceExtrasOf(item.metadata)!} compact />
@@ -820,6 +877,23 @@ function Enhancements({
           </div>
         </div>
       )}
+      <p className="text-xs">
+        <a
+          href={askAboutContestUrl({
+            election: electionTitle,
+            contest: contestLabel(item),
+            text: measure ? (layoutOf(item)?.question ?? item.description) : null,
+            choices: measure ? ['Yes', 'No'] : people.map((c) => (c.party ? `${c.name} (${c.party})` : c.name)),
+            measure,
+          })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-700 underline"
+        >
+          Questions? Ask Claude about this contest ↗
+        </a>{' '}
+        <span className="text-gray-600">Claude&apos;s answer, not ours: we haven&apos;t checked it.</span>
+      </p>
     </Extra>
   )
 }
@@ -847,6 +921,7 @@ function clearPick(itemId: string, choice: ChoiceValue | undefined, onChange: Co
 export default function Contest({
   run,
   electionId,
+  electionTitle,
   choices,
   readOnly,
   density,
@@ -889,7 +964,18 @@ export default function Contest({
       <ContestHead
         heading={heading}
         instructions={instructions}
-        titleAside={glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+        titleAside={
+          <>
+            {glossaryForItem(first) && (!wide || glossaryForItem(first)!.measures?.length) && <OfficeExplainerButton entry={glossaryForItem(first)!} />}
+            {/* Not printed on the ballot: a measure's vote threshold when it isn't a majority */}
+            {isMeasure(first) &&
+              [...quickFacts(first), ...(durationOf(first.id) ? [{ label: durationOf(first.id)!.label, title: durationNote(durationOf(first.id)!) }] : [])].map((fact) => (
+                <span key={fact.label} title={fact.title} className="ml-1 whitespace-nowrap rounded bg-sky-100 px-1 align-middle text-xs font-normal text-sky-900 print:hidden">
+                  {fact.label}
+                </span>
+              ))}
+          </>
+        }
       >
         <div className="flex shrink-0 items-center gap-1 print:hidden">
           {decided && (
@@ -937,12 +1023,20 @@ export default function Contest({
       </ContestHead>
       {wide && <ContestIntro item={first} />}
       {quick && <QuickIntro item={first} onExpand={onExpand && (() => onExpand(contestDomId(first)))} />}
+      {(quick || wide) && <DistrictAsk item={first} />}
+      {(quick || wide) && <PlanReason item={first} />}
       {(quick || wide) && <PartySignalNote item={first} />}
       {(quick || wide) && <JobAnswers item={first} />}
       {(quick || wide) && isRatedJudgeRace(first) && <BarRatingNote tie={barRatingTie(first)} />}
       {run.map((item, i) => {
         const choice = choices[item.id]
         const pick = (selection: string) => stepPick(item.id, selection, choice, onChange, onClear)
+        // Quick view has no notes box, so a pick there offers one line for why
+        const whyNote = quick && !readOnly && choice && isPick(choice.selection) && (
+          <div className="px-2 pb-1.5">
+            <WhyNote itemId={item.id} notes={choice.notes} onNote={(id, notes) => onChange(id, choice.selection, notes)} />
+          </div>
+        )
         const status = !readOnly && onStatus && choice && isPick(choice.selection) && !choice.marks && (
           <StatusPill status={choice.status ?? 'decided'} onStatus={(value) => onStatus(item.id, value)} />
         )
@@ -957,6 +1051,7 @@ export default function Contest({
           <Enhancements
             item={item}
             electionId={electionId}
+            electionTitle={electionTitle}
             choice={choice}
             readOnly={readOnly}
             open={open}
@@ -965,6 +1060,7 @@ export default function Contest({
             onCandidateNote={onCandidateNote}
             onExpand={!wide && onExpand ? () => onExpand(contestDomId(first)) : undefined}
             candidatesBeside={wide}
+            choices={choices}
           />
         )
         return (
@@ -975,7 +1071,7 @@ export default function Contest({
                   wide
                   aside={
                     <div className="space-y-1 pb-2">
-                      <QuickMeasure item={item} stakes={stakesOf(item, badges?.[item.id])} />
+                      <QuickMeasure item={item} stakes={stakesOf(item, badges?.[item.id])} selection={choice?.selection} />
                       <div className="px-2">
                         <MeasureBadges
                           yes={rankBadges(badges?.[item.id]?.YES ?? [], ratings)}
@@ -992,6 +1088,7 @@ export default function Contest({
                     <MeasureChoices item={item} choice={choice} readOnly={readOnly} onPick={pick} />
                     <EvaluationLine item={item} />
                     {status}
+                    {whyNote}
                   </div>
                 </BesideRow>
               ) : (
@@ -1020,6 +1117,7 @@ export default function Contest({
                     }}
                   />
                   {status}
+                  {whyNote}
                   {strip}
                 </>
               )

@@ -1,0 +1,342 @@
+{
+ "ca26-m-la-a": {
+  "no": "No charter strike ban or binding arbitration for these county workers.",
+  "source": "https://content.lavote.gov/docs/rrcc/documents/measures-appearing-on-the-ballot---november-3-2026-rev-8-14-2026-v-4.pdf",
+  "yes": "Some county public-safety workers (DA investigators, medical examiners, lifeguards, their supervisors and certain civilian staff) can't strike, and disputes with public-safety unions go to binding arbitration."
+ },
+ "ca26-m-la-e": {
+  "no": "The charter's rules for the ethics bodies and the community investment commitment don't change.",
+  "source": "https://content.lavote.gov/docs/rrcc/documents/measures-appearing-on-the-ballot---november-3-2026-rev-8-14-2026-v-4.pdf",
+  "yes": "The county Ethics Commission and ethics office get more independence, with appointments, qualifications, terms and duties set in the charter, and the county's commitment to community investment and alternatives to incarceration continues."
+ },
+ "ca26-m-mp-aaa": {
+  "no": "Both taxes stay at 13%.",
+  "source": "https://www.montereypark.ca.gov/1738/2026-General-Election-Information",
+  "yes": "The hotel and motel guest tax rises from 13% to 14%, and the short-term rental tax from 13% to 16%, raising about $600,000 a year for city services until voters end it."
+ },
+ "ca26-m-mp-hom": {
+  "no": "The land use plan stays as it is, without the new housing designation.",
+  "source": "https://www.montereypark.ca.gov/1738/2026-General-Election-Information",
+  "yes": "Housing (apartments, townhomes, condos, mixed use) becomes allowed in some commercial and industrial areas; no project is approved by this alone, single-family and duplex zones aren't affected, and the data center ban stays."
+ },
+ "ca26-m-prop-1": {
+  "no": "The state doesn't borrow the $11.25 billion.",
+  "source": "https://voterguide.sos.ca.gov/propositions/1/",
+  "yes": "The state can borrow $11.25 billion for affordable housing and veterans' home loans, costing about $500 million to $600 million a year for about 25 years to repay."
+ },
+ "ca26-m-prop-2": {
+  "no": "The rules for budget reserves and extra debt payments stay as they are.",
+  "source": "https://voterguide.sos.ca.gov/propositions/2/",
+  "yes": "The state must put more into its Rainy Day Fund and keep making extra debt payments for longer, so budget reserves are higher."
+ },
+ "ca26-m-prop-3": {
+  "no": "Those higher rates end in 2031.",
+  "source": "https://voterguide.sos.ca.gov/propositions/3/",
+  "yes": "The higher income tax rates on high earners (over about $371,000) in place since 2012 become permanent instead of ending in 2031, keeping $5 billion to $15 billion a year, with revenue going to public education."
+ },
+ "ca26-m-prop-37": {
+  "no": "No new state home-loan program.",
+  "source": "https://voterguide.sos.ca.gov/propositions/37/",
+  "yes": "The state can sell up to $25 billion in bonds, repaid by borrowers rather than the state, for loans covering up to 17% of the price of a new home under about $1.5 million for buyers within income limits."
+ },
+ "ca26-m-prop-38": {
+  "no": "The state doesn't borrow the $8.4 billion.",
+  "source": "https://voterguide.sos.ca.gov/propositions/38/",
+  "yes": "The state can borrow $8.4 billion for immunology research, half to one UC-affiliated nonprofit institute and half to grants, costing about $500 million to $600 million a year for about 20 years."
+ },
+ "ca26-m-prop-39": {
+  "no": "Voters keep being identified by their signature.",
+  "source": "https://voterguide.sos.ca.gov/propositions/39/",
+  "yes": "Mail ballots without the last four digits of a government ID number on the envelope don't count, and in-person voters must show government-issued ID."
+ },
+ "ca26-m-prop-4": {
+  "no": "State and most local governments still can't publicly fund election campaigns.",
+  "source": "https://voterguide.sos.ca.gov/propositions/4/",
+  "yes": "State and local governments may create public financing for candidates' campaigns, without using money set aside for education, transportation or public safety."
+ },
+ "ca26-m-prop-40": {
+  "no": "No one-time wealth tax.",
+  "source": "https://voterguide.sos.ca.gov/propositions/40/",
+  "yes": "People with over $1 billion in assets pay a one-time tax of 5% of their wealth, mostly for health care, bringing in tens of billions of dollars over several years."
+ },
+ "ca26-m-prop-41": {
+  "no": "The spending limit rules and the State Auditor's reviews stay as they are.",
+  "source": "https://voterguide.sos.ca.gov/propositions/41/",
+  "yes": "State taxes passed after January 1, 2026 that exempt their revenue from the state spending limit are voided, and programs paid for by new special taxes are audited before and after they pass."
+ },
+ "ca26-m-prop-42": {
+  "no": "The state keeps the option of creating such taxes.",
+  "source": "https://voterguide.sos.ca.gov/propositions/42/",
+  "yes": "The state can't create new taxes on owning personal property (anything but real estate, such as financial assets) or taxes based on past activity, and any passed after January 1, 2026 are voided."
+ },
+ "ca26-m-prop-43": {
+  "no": "Voter-proposed local special taxes can still pass with a majority.",
+  "source": "https://voterguide.sos.ca.gov/propositions/43/",
+  "yes": "Local special taxes proposed by voters need two-thirds approval instead of a majority, starting January 1, 2027."
+ },
+ "ca26-m-prop-44": {
+  "no": "No new spending requirement for these clinics.",
+  "source": "https://voterguide.sos.ca.gov/propositions/44/",
+  "yes": "Nonprofit community health centers serving underserved areas must spend at least 90% of their revenue on program services such as patient care, or face penalties."
+ },
+ "ca26-m-prop-45": {
+  "no": "Projects keep today's environmental review and lawsuit process.",
+  "source": "https://voterguide.sos.ca.gov/propositions/45/",
+  "yes": "Most housing, transportation, water and health projects get deadlines for environmental review (CEQA) and for resolving lawsuits, and courts review challenges more narrowly."
+ },
+ "ca26-m-prop-5": {
+  "no": "Recall ballots keep asking voters to pick a replacement at the same time.",
+  "source": "https://voterguide.sos.ca.gov/propositions/5/",
+  "yes": "Recall ballots for statewide officers stop asking who should replace them; the seat is filled later by special election or appointment."
+ },
+ "ca26-m-retain-anne-richardson": {
+  "no": "Justice Anne Richardson leaves the California Court of Appeal, Second District, Division Two, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Anne Richardson keeps the seat on the California Court of Appeal, Second District, Division Two for another term."
+ },
+ "ca26-m-retain-armen-tamzarian": {
+  "no": "Justice Armen Tamzarian leaves the California Court of Appeal, Second District, Division Four, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Armen Tamzarian keeps the seat on the California Court of Appeal, Second District, Division Four for another term."
+ },
+ "ca26-m-retain-audra-m-mori": {
+  "no": "Justice Audra M. Mori leaves the California Court of Appeal, Second District, Division Four, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Audra M. Mori keeps the seat on the California Court of Appeal, Second District, Division Four for another term."
+ },
+ "ca26-m-retain-brian-m-hoffstadt": {
+  "no": "Justice Brian M. Hoffstadt leaves the California Court of Appeal, Second District, Division Five, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Brian M. Hoffstadt keeps the seat on the California Court of Appeal, Second District, Division Five for another term."
+ },
+ "ca26-m-retain-gonzalo-c-martinez": {
+  "no": "Justice Gonzalo C. Martinez leaves the California Court of Appeal, Second District, Division Seven, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Gonzalo C. Martinez keeps the seat on the California Court of Appeal, Second District, Division Seven for another term."
+ },
+ "ca26-m-retain-gregory-j-weingart": {
+  "no": "Justice Gregory J. Weingart leaves the California Court of Appeal, Second District, Division One, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Gregory J. Weingart keeps the seat on the California Court of Appeal, Second District, Division One for another term."
+ },
+ "ca26-m-retain-helen-zukin": {
+  "no": "Justice Helen Zukin leaves the California Court of Appeal, Second District, Division Four, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Helen Zukin keeps the seat on the California Court of Appeal, Second District, Division Four for another term."
+ },
+ "ca26-m-retain-john-wiley": {
+  "no": "Justice John Wiley leaves the California Court of Appeal, Second District, Division Eight, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice John Wiley keeps the seat on the California Court of Appeal, Second District, Division Eight for another term."
+ },
+ "ca26-m-retain-joshua-groban": {
+  "no": "Justice Joshua Groban leaves the California Supreme Court, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Joshua Groban keeps the seat on the California Supreme Court for another term."
+ },
+ "ca26-m-retain-kelli-m-evans": {
+  "no": "Justice Kelli M. Evans leaves the California Supreme Court, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Kelli M. Evans keeps the seat on the California Supreme Court for another term."
+ },
+ "ca26-m-retain-kenneth-r-yegan": {
+  "no": "Justice Kenneth R. Yegan leaves the California Court of Appeal, Second District, Division Six, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Kenneth R. Yegan keeps the seat on the California Court of Appeal, Second District, Division Six for another term."
+ },
+ "ca26-m-retain-mark-hanasono": {
+  "no": "Justice Mark Hanasono leaves the California Court of Appeal, Second District, Division Three, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Mark Hanasono keeps the seat on the California Court of Appeal, Second District, Division Three for another term."
+ },
+ "ca26-m-retain-matthew-a-scherb": {
+  "no": "Justice Matthew A. Scherb leaves the California Court of Appeal, Second District, Division Eight, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Matthew A. Scherb keeps the seat on the California Court of Appeal, Second District, Division Eight for another term."
+ },
+ "ca26-m-retain-michelle-c-kim": {
+  "no": "Justice Michelle C. Kim leaves the California Court of Appeal, Second District, Division One, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Michelle C. Kim keeps the seat on the California Court of Appeal, Second District, Division One for another term."
+ },
+ "ca26-m-retain-natalie-stone": {
+  "no": "Justice Natalie Stone leaves the California Court of Appeal, Second District, Division Seven, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Natalie Stone keeps the seat on the California Court of Appeal, Second District, Division Seven for another term."
+ },
+ "ca26-m-retain-nicholas-daum": {
+  "no": "Justice Nicholas Daum leaves the California Court of Appeal, Second District, Division Four, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Nicholas Daum keeps the seat on the California Court of Appeal, Second District, Division Four for another term."
+ },
+ "ca26-m-retain-rashida-a-adams": {
+  "no": "Justice Rashida A. Adams leaves the California Court of Appeal, Second District, Division Three, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Rashida A. Adams keeps the seat on the California Court of Appeal, Second District, Division Three for another term."
+ },
+ "ca26-m-retain-steve-goorvitch": {
+  "no": "Justice Steve Goorvitch leaves the California Court of Appeal, Second District, Division Two, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Steve Goorvitch keeps the seat on the California Court of Appeal, Second District, Division Two for another term."
+ },
+ "ca26-m-retain-tari-l-cody": {
+  "no": "Justice Tari L. Cody leaves the California Court of Appeal, Second District, Division Six, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Tari L. Cody keeps the seat on the California Court of Appeal, Second District, Division Six for another term."
+ },
+ "ca26-m-retain-victor-g-viramontes": {
+  "no": "Justice Victor G. Viramontes leaves the California Court of Appeal, Second District, Division Eight, and the governor appoints a replacement, subject to approval by the Commission on Judicial Appointments.",
+  "source": "https://laist.com/news/politics/voter-guides/2026-election-california-general-courts-appeal-justice-la-orange-county",
+  "yes": "Justice Victor G. Viramontes keeps the seat on the California Court of Appeal, Second District, Division Eight for another term."
+ },
+ "co26-m-amendment-81": {
+  "no": "Current law stays: police can cooperate with federal immigration authorities on some criminal matters, state and local involvement in civil immigration enforcement stays limited, and no such notice is required.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Law enforcement must notify the Department of Homeland Security when someone charged with a violent crime, or with any crime after a prior felony conviction, can't be confirmed to be in the U.S. lawfully."
+ },
+ "co26-m-amendment-82": {
+  "no": "No new constitutional right; buying and selling natural gas stays governed by current laws and regulations.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "The Colorado Constitution gains a right for homes and businesses to buy natural gas for cooking and heating, and for utilities to sell it."
+ },
+ "co26-m-amendment-83": {
+  "no": "No constitutional right is added; hunting and fishing continue as allowed under existing state and federal law.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "The Colorado Constitution gains a right to hunt and fish by traditional methods and makes them the preferred way to manage wildlife, while the state can still regulate them."
+ },
+ "co26-m-amendment-84": {
+  "no": "Mail ballots keep being verified by signature alone.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Mail ballots in federal and state elections must include the last four digits of your Social Security number, or your Colorado driver's license or ID number, as well as your signature, or they aren't counted until the problem is fixed."
+ },
+ "co26-m-amendment-85": {
+  "no": "Ballot titles must still be in plain language, but with no set reading level.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Every state and local ballot question must be written in plain language at no more than an 8th-grade reading level."
+ },
+ "co26-m-amendment-86": {
+  "no": "The commission keeps redrawing the map every ten years, with no new rules for changes in between.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Changing Colorado's congressional map between census years needs the independent redistricting commission and the state Supreme Court to approve, at least three public meetings, and no purposeful favoring of a party."
+ },
+ "co26-m-amendment-87": {
+  "no": "The constitution keeps requiring one flat income tax rate for everyone (now 4.4%).",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Colorado replaces its flat 4.4% income tax with graduated rates, lower than now on taxable income up to $100,000 and higher above $500,000, raising about $2.7 billion a year for K-12 schools, health care and child care, kept outside the state's revenue limit."
+ },
+ "co26-m-frprd-7a": {
+  "no": "No rail district sales tax or borrowing.",
+  "source": "https://www.larimer.gov/sites/default/files/2026ge-larimer-county-sample-ballot.pdf",
+  "yes": "The rail district adds a 0.333% sales tax (about 33 cents per $100) with no end date, raising $295 million in its first year and more as sales grow, and borrows $580 million ($785 million to repay), to build and run passenger rail from Pueblo to Fort Collins."
+ },
+ "co26-m-larimer-1a": {
+  "no": "No new county sales tax.",
+  "source": "https://www.larimer.gov/sites/default/files/2026ge-larimer-county-sample-ballot.pdf",
+  "yes": "Larimer County adds a 0.3% sales tax (30 cents per $100; groceries, gas, diapers and prescriptions exempt) with no end date, raising about $34.5 million in its first year (2027) and more as sales grow, for wildfire and watershed protection, roads, parks, public safety and other county needs."
+ },
+ "co26-m-proposition-132": {
+  "no": "Possessing small amounts of fentanyl stays a misdemeanor, distribution penalties stay tiered by amount, and options to reduce penalties remain.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Possessing any amount of fentanyl becomes a felony, distributing any amount carries a mandatory minimum of 8 years in prison, and some options to reduce these penalties end."
+ },
+ "co26-m-proposition-133": {
+  "no": "Child sex trafficking keeps its current penalty of 8 to 48 years in prison plus mandatory parole.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Child sex trafficking carries life in prison without parole, and buying sex with a minor counts as trafficking."
+ },
+ "co26-m-proposition-134": {
+  "no": "Schools, districts and athletic associations keep setting their own eligibility policies under current state and federal law.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Every K-12 and college team, intramurals included, is designated male, female or coed by biological sex, and students may play only on their sex's team or a coed one (girls may join a boys' team when there's no girls' team)."
+ },
+ "co26-m-proposition-135": {
+  "no": "Current Colorado law stays, which protects minors' access to these surgeries and lets public and private insurance pay for them.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Surgery to change a minor's biological sex characteristics is banned, and government funds and insurance can't pay for it."
+ },
+ "co26-m-proposition-136": {
+  "no": "The rate stays 4.4%, with no cap written into state law.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "State law caps the income tax rate at today's 4.4% for individuals and corporations."
+ },
+ "co26-m-proposition-137": {
+  "no": "That sales tax money stays in the general budget under the revenue limit, spent as the legislature decides or refunded to taxpayers.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "Part of the existing state sales tax on sporting goods goes to water, land and forest conservation, wildfire prevention and outdoor recreation, outside the state's revenue limit."
+ },
+ "co26-m-proposition-nn": {
+  "no": "TABOR refunds continue as now, and funding for schools and children's programs stays at current levels.",
+  "source": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+  "yes": "The state keeps some or all of the money it would otherwise refund to taxpayers under TABOR, and spends it on K-12 schools (teacher pay, class sizes, career courses), programs for children, and other purposes."
+ },
+ "co26-m-retain-elizabeth-l-harris": {
+  "no": "Judge Elizabeth L. Harris leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Elizabeth L. Harris stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-grant-sullivan": {
+  "no": "Judge Grant Sullivan leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Grant Sullivan stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-karl-l-schock": {
+  "no": "Judge Karl L. Schock leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Karl L. Schock stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-katharine-e-lum": {
+  "no": "Judge Katharine E. Lum leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Katharine E. Lum stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-katharine-jenny-ellison": {
+  "no": "Judge Katharine \"Jenny\" Ellison leaves the Larimer County Court, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Katharine \"Jenny\" Ellison stays on the Larimer County Court for another 4-year term."
+ },
+ "co26-m-retain-matthew-r-zehe": {
+  "no": "Judge Matthew R. Zehe leaves the Larimer County Court, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Matthew R. Zehe stays on the Larimer County Court for another 4-year term."
+ },
+ "co26-m-retain-pax-moultrie": {
+  "no": "Judge Pax Moultrie leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Pax Moultrie stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-rebecca-rankin-freyre": {
+  "no": "Judge Rebecca Rankin Freyre leaves the Colorado Court of Appeals, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Rebecca Rankin Freyre stays on the Colorado Court of Appeals for another 8-year term."
+ },
+ "co26-m-retain-thomas-l-lynch": {
+  "no": "Judge Thomas L. Lynch leaves the Larimer County Court, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Judge Thomas L. Lynch stays on the Larimer County Court for another 4-year term."
+ },
+ "co26-m-retain-william-w-hood-iii": {
+  "no": "Justice William W. Hood, III leaves the Colorado Supreme Court, and the governor appoints a replacement from two or three nominees picked by a commission.",
+  "source": "https://judicialperformance.colorado.gov/frequently-asked-questions",
+  "yes": "Justice William W. Hood, III stays on the Colorado Supreme Court for another 10-year term."
+ },
+ "wa26-m-il26-001": {
+  "no": "The parents' rights law stays as amended in 2025.",
+  "source": "https://www.sos.wa.gov/sites/default/files/2026-10/Voters%20Pamphlet%202026%20-%20Edition%2006%20-%20King%20-%20South%20and%20Southeast.pdf",
+  "yes": "The parents' rights law for public-school families goes back to the version passed in 2024, undoing the 2025 amendments."
+ },
+ "wa26-m-il26-638": {
+  "no": "Current state law and school athletics rules on who can play stay in place.",
+  "source": "https://www.sos.wa.gov/sites/default/files/2026-10/Voters%20Pamphlet%202026%20-%20Edition%2006%20-%20King%20-%20South%20and%20Southeast.pdf",
+  "yes": "Students the measure defines as biologically male can't compete in certain girls' school sports, with sex verified by the students' health care providers."
+ },
+ "wa26-m-ip26-645": {
+  "no": "The 9.9% tax on income over $1 million stays.",
+  "source": "https://www.sos.wa.gov/sites/default/files/2026-10/Voters%20Pamphlet%202026%20-%20Edition%2006%20-%20King%20-%20South%20and%20Southeast.pdf",
+  "yes": "Washington's 9.9% tax on individual income over $1 million is repealed and taxes on individual income are banned; the state expects less money for schools, colleges and health care."
+ },
+ "wa26-m-seattle-prop-1": {
+  "no": "The current 0.15% transit sales tax expires March 31, 2027, with nothing from this measure to replace it.",
+  "source": "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/current-election/2026/11/sample-ballot.pdf",
+  "yes": "Seattle's transit sales tax becomes 0.3% for up to ten years, replacing the 0.15% tax that expires March 31, 2027, for more frequent bus service, fare programs and other transit projects."
+ }
+}

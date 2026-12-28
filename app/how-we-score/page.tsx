@@ -125,8 +125,8 @@ export default function HowWeScorePage() {
       <section id="stakes" className="scroll-mt-4 space-y-2">
         <h2 className="text-lg font-bold">Stakes on ballot measures</h2>
         <p>
-          A long ballot is a lot to get through, so each measure gets a stakes grade. Your ballot stays in ballot order unless you
-          choose to sort measures by importance, which puts the highest grades first. The grade never looks at a measure&apos;s topic or which side is right. It adds up:
+          A long ballot is a lot to get through, so each measure gets a stakes grade. The grade never looks at a measure&apos;s topic
+          or which side is right. It adds up:
         </p>
         <ul className="ml-5 list-disc space-y-1">
           <li>
@@ -140,6 +140,34 @@ export default function HowWeScorePage() {
         <p>
           4 or more points, or $1 billion or more on its own, is High; 2 or 3 is Medium, and under 2 is Lower. Lower doesn&apos;t mean unimportant: a measure with no
           dollar figure can still matter a great deal to you. Retention questions aren&apos;t graded, since each is about one judge.
+        </p>
+      </section>
+
+      <section id="priority" className="scroll-mt-4 space-y-2">
+        <h2 className="text-lg font-bold">Grouping your ballot by priority</h2>
+        <p>
+          Your ballot stays in ballot order unless you choose &ldquo;Group the ballot by priority&rdquo;. Then every contest goes
+          into one of three groups, in ballot order inside each, by these rules alone. None of them looks at a contest&apos;s topic
+          or which side is right, and none is a recommendation.
+        </p>
+        <ul className="ml-5 list-disc space-y-1">
+          <li>
+            <strong>Worth a closer look:</strong> ballot measures, because a measure changes the law directly, and contested local
+            races (county, city, school and district), where fewer people vote, so each vote counts for more. Each measure keeps
+            its stakes grade, and measures whose outcomes depend on each other say so.
+          </li>
+          <li>
+            <strong>A few minutes:</strong> contested state and federal races.
+          </li>
+          <li>
+            <strong>Quick calls:</strong> races with only one candidate, where your vote can&apos;t change who wins, and judges the
+            state&apos;s evaluation commission found meet performance standards (voters almost always keep them). A judge it found
+            doesn&apos;t meet them moves up to the first group.
+          </li>
+        </ul>
+        <p>
+          A quick call is still your call: in a race that isn&apos;t close, plenty of people vote to send a signal, so Quick view
+          shows what each candidate and minor party says it stands for.
         </p>
       </section>
 
