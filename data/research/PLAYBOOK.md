@@ -116,11 +116,33 @@ Ranked by yield, from the 2026 batches:
 (oEmbed 401), and pre-cycle uploads. Viewpoint outlets are allowed under their own origin, used where
 a candidate has nothing else or where the host interviewed everyone in the race.
 
-## 6. Ship
+## 6. Explainers added late in 2026
+
+These ship as static files the app imports by name (no seed). Each builder is written for the 2026
+states or election, so a new one means editing the builder **and** the import.
+
+| What voters see | Build with | Output, read by | For a new election |
+|---|---|---|---|
+| Quiz | `quiz-builders/<st>_quiz.py` | `data/issues`, `stances`, `quizzes` (seeded) | New spec; a stance needs a verbatim quote |
+| "What's this job?" | `glossary-builders/build.py` | `glossary/offices.json`, `lib/glossary.ts` | Add new office ids; reuse entries that still hold |
+| Primary results | `results-builders/build.py ca\|wa` | `results/<slug>.json`, `lib/results.ts` | Edit `SOURCES`; add the import and `FILES` entry |
+| Stakes on measures | by hand | `measures/stakes.json`, `lib/stakes.ts` | Official dollar figures with quotes |
+| Tax rates with and without | `measure-builders/tax_rates.py` | `measures/tax-rates.json`, `lib/taxRates.ts` | Only for income tax rate measures |
+| Justices' discipline check (CA) | `enrichment-builders/cjp.py` | `judges/ca-cjp.json`, `lib/cjp.ts` | Re-run for the new retention list |
+| Candidates on the job's questions (CA) | `enrichment-builders/job_answers.py` | `answers/<slug>.json`, `lib/jobAnswers.ts` | Picked by hand; new import |
+
+Also by hand: the county's ballot look in `lib/ballot-theme.ts` (keyed by election slug prefix).
+
+**Ranked choice comes first for some 2027 races.** Fort Collins city races (odd years) and Seattle city
+primaries (from August 2027) are ranked-choice, which the ballot can't do yet;
+`tests/rankedChoice.test.ts` fails until it can. Build that before adding those elections.
+
+## 7. Ship
 
 - Each PR: `npx tsc --noEmit --skipLibCheck`, `npm run lint`, `npm test`. Check it in a browser with
   Playwright against local Postgres (`voter-guider-pg` on :5433).
-- Merging a change under `data/**` or `prisma/**` runs `.github/workflows/deploy-data.yml`: an
+- Merging a change to `prisma/**` or to seeded data (the `paths` list in
+  `.github/workflows/deploy-data.yml`) runs that workflow: an
   encrypted backup (a run artifact, kept 30 days; the restore steps are in the workflow), `migrate
   deploy`, then the seed, against prod. It needs the `PROD_DATABASE_URL` and `BACKUP_PASSPHRASE`
   secrets.
